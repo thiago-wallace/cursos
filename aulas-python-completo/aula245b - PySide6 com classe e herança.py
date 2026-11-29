@@ -1,3 +1,6 @@
+# PySide6 com classe e herança
+# Exemplo de código, utilizando classe
+
 from PySide6.QtWidgets import QApplication, QMainWindow, QWidget, QGridLayout, QPushButton
 from PySide6.QtCore import Slot
 from PySide6.QtGui import QAction
@@ -5,7 +8,7 @@ from PySide6.QtGui import QAction
 
 class JanelaPrincipal(QMainWindow):
     def __init__(self, parent=None):
-        super().__init__(parent=parent)
+        super().__init__(parent)
 
         self.central_widget = QWidget()
         self.grid_layout = QGridLayout()
@@ -21,6 +24,7 @@ class JanelaPrincipal(QMainWindow):
         self.grid_layout.addWidget(self.botao3, 2, 1)
         self.grid_layout.addWidget(self.botao4, 2, 2)
 
+        self.setWindowTitle('Aula 245 B')
         self.botao1.setStyleSheet('font-size: 48px; color: blue;')
         self.botao2.setStyleSheet('font-size: 48px; color: red;')
         self.botao3.setStyleSheet('font-size: 48px; color: green;')
@@ -35,6 +39,48 @@ class JanelaPrincipal(QMainWindow):
         self.opcao_hy = self.opcao_h.addAction('Habilitar Y')
         self.opcao_hx.setCheckable(True)
         self.opcao_hy.setCheckable(True)
+
+        self.barra_status = self.statusBar()
+        self.barra_status.showMessage('Pronto')
+
+        # Ações
+
+        self.botao1.clicked.connect(
+            self.executar(self.escrever, 'Botão 1 clicado'))
+        self.botao2.clicked.connect(
+            self.executar(self.escrever, 'Botão 2 clicado'))
+        self.botao3.clicked.connect(
+            self.executar(self.escrever, 'Botão 3 clicado'))
+        self.botao4.clicked.connect(
+            self.executar(self.escrever, 'Botão 4 clicado'))
+
+        self.opcao_ax.triggered.connect(
+            self.executar(self.consultar, self.opcao_hx))
+        self.opcao_ay.triggered.connect(
+            self.executar(self.consultar, self.opcao_hy))
+
+        self.opcao_hx.toggled.connect(self.mudado_status)
+        self.opcao_hy.toggled.connect(self.mudado_status)
+
+    @Slot()
+    def executar(self, funcao, *args, **kwargs):
+        def inner():
+            return funcao(*args, **kwargs)
+        return inner
+
+    def escrever(self, mensagem: str):
+        self.barra_status.showMessage(mensagem)
+        print(mensagem)
+
+    def consultar(self, op: QAction):
+        mensagem = f'{op.text()}: {op.isChecked()}'
+        self.barra_status.showMessage(mensagem)
+        print(mensagem)
+
+    def mudado_status(self, status: bool):
+        mensagem = f'Alterado para: {status}'
+        self.barra_status.showMessage(mensagem)
+        print(mensagem)
 
 
 app = QApplication()

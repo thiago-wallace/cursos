@@ -1,3 +1,6 @@
+# PySide6 com classe e herança
+# Exemplo de código, sem utilizar classe
+
 from PySide6.QtWidgets import QApplication, QMainWindow, QWidget, QGridLayout, QPushButton
 from PySide6.QtCore import Slot
 from PySide6.QtGui import QAction
@@ -18,6 +21,7 @@ grid_layout.addWidget(botao2, 1, 2)
 grid_layout.addWidget(botao3, 2, 1)
 grid_layout.addWidget(botao4, 2, 2)
 
+janela.setWindowTitle('Aula 245 A')
 botao1.setStyleSheet('font-size: 40px; color: blue')
 botao2.setStyleSheet('font-size: 40px; color: red')
 botao3.setStyleSheet('font-size: 40px; color: green')
@@ -44,7 +48,7 @@ def executar(funcao, *args, **kwargs):
     return inner
 
 
-def escrever(mensagem):
+def escrever(mensagem: str):
     barra_status.showMessage(mensagem)
     print(mensagem)
 
@@ -60,6 +64,8 @@ def mudado_status(status: bool):
     barra_status.showMessage(mensagem)
     print(mensagem)
 
+
+# Ações
 
 botao1.clicked.connect(executar(escrever, 'Botão 1 clicado'))
 botao2.clicked.connect(executar(escrever, 'Botão 2 clicado'))
