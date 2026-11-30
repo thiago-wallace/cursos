@@ -1,2 +1,11 @@
-lista = [i for i in range(10)]
-print(lista)
+
+dicionario = dict(
+    x=4,
+)
+
+
+def somar(x=0, y=0, z=0):
+    return x+y+z
+
+
+print(somar(**dicionario))
