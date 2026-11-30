@@ -1,5 +1,2 @@
-def main():
-    print('Hello World')
-
-
-# main()
+lista = [i for i in range(10)]
+print(lista)
