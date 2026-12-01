@@ -3,6 +3,7 @@ from main_window import JanelaPrincipal
 from display import Display
 from info import Info
 from style import aplicar_tema
+from button import Botao
 
 if __name__ == '__main__':
     app = QApplication()
@@ -16,6 +17,9 @@ if __name__ == '__main__':
 
     display = Display()
     window.adicionar_widget(display)
+
+    botao = Botao('Botão')
+    window.adicionar_widget(botao)
 
     window.fixar_janela()
     window.show()

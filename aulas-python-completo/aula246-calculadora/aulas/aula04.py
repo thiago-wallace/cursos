@@ -34,9 +34,14 @@ class Janela(QMainWindow):
         self.line = QLineEdit('Exemplo')
         self.v_layout.addWidget(self.line)
 
-        # criando um Push Button e adicionando no layout
-        self.button = QPushButton('Botão')
-        self.v_layout.addWidget(self.button)
+        # criando dois Push Button e adicionando no layout
+        self.button1 = QPushButton('Botão 1')
+        self.button2 = QPushButton('Botão 2')
+        self.v_layout.addWidget(self.button1)
+        self.v_layout.addWidget(self.button2)
+
+        # definindo a propriedade do button2 para receber código QSS
+        self.button2.setProperty('cssClass', 'specialButton')
 
 
 # Tema Padrão - com dark, esquinas arredondadas, sem cores customizadas e sem código QSS
@@ -59,20 +64,23 @@ def tema_personalizado():
 # Tema Personalizado com argumentos nomeados e QSS
 def tema_qss():
     cor_base = '#0066CC'
-    cor_escuro_1 = cor_base + 'C0'
-    cor_escuro_2 = cor_base + '80'
+    cor_escuro_1 = "#0055AA"
+    cor_escuro_2 = "#004488"
+    cor_fonte = '#FFFFFF'
 
+    # QPushButton[cssClass="specialButton"]: Significa que, todo o widget QPushButton (ou herdeiro do
+    # mesmo) que tenha no Property cssClass o valor specialButton, irá receber esse configuração qss.
     qss = f"""
-        PushButton[cssClass="specialButton"] {{
-            color: #fff;
+        QPushButton[cssClass="specialButton"] {{
+            color: {cor_fonte};
             background: {cor_base};
         }}
-        PushButton[cssClass="specialButton"]:hover {{
-            color: #fff;
+        QPushButton[cssClass="specialButton"]:hover {{
+            color: {cor_fonte};
             background: {cor_escuro_1};
         }}
-        PushButton[cssClass="specialButton"]:pressed {{
-            color: #fff;
+        QPushButton[cssClass="specialButton"]:pressed {{
+            color: {cor_fonte};
             background: {cor_escuro_2};
         }}
     """
@@ -91,7 +99,7 @@ def tema_qss():
 app = QApplication()
 
 # aplicando tema (O tema deve ser aplicado após criar o QApplication, ou antes de executar o QApplication)
-tema_personalizado()
+tema_qss()
 
 janela = Janela()
 janela.show()
