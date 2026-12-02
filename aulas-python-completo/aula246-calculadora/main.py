@@ -12,13 +12,13 @@ if __name__ == '__main__':
     # aplicar tema
     aplicar_tema()
 
-    info = Info('2.0 ^ 10.0 = 1024.0')
+    info = Info()
     window.adicionar_widget(info)
 
     display = Display()
     window.adicionar_widget(display)
 
-    grid = GridBotoes()
+    grid = GridBotoes(display)
     window.adicionar_layout(grid)
 
     window.fixar_janela()

@@ -21,3 +21,5 @@ class Display(QLineEdit):
         self.setTextMargins(*margem)
         # alinhando o texto a direita, necessário utilizar Qt.AlignmentFlag
         self.setAlignment(Qt.AlignmentFlag.AlignRight)
+        # bloqueando o display (provisório)
+        self.setReadOnly(True)
