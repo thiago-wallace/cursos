@@ -3,7 +3,7 @@ from main_window import JanelaPrincipal
 from display import Display
 from info import Info
 from style import aplicar_tema
-from button import Botao
+from button import GridBotoes
 
 if __name__ == '__main__':
     app = QApplication()
@@ -18,8 +18,8 @@ if __name__ == '__main__':
     display = Display()
     window.adicionar_widget(display)
 
-    botao = Botao('Botão')
-    window.adicionar_widget(botao)
+    grid = GridBotoes()
+    window.adicionar_layout(grid)
 
     window.fixar_janela()
     window.show()
