@@ -18,7 +18,7 @@ if __name__ == '__main__':
     display = Display()
     window.adicionar_widget(display)
 
-    grid = GridBotoes(display)
+    grid = GridBotoes(display, info)
     window.adicionar_layout(grid)
 
     window.fixar_janela()

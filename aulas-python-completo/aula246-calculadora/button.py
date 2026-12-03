@@ -3,6 +3,7 @@ from PySide6.QtCore import Slot
 from const import BUTTON_SIZE, MEDIUM_FONT_SIZE, DIGIT_BUTTON
 from display import Display
 from func_utils import validar_numero
+from info import Info
 
 
 class Botao(QPushButton):
@@ -18,10 +19,12 @@ class Botao(QPushButton):
 
 
 class GridBotoes(QGridLayout):
-    def __init__(self, display: Display, *args, **kwargs):
+    def __init__(self, display: Display, info: Info, *args, **kwargs):
         super().__init__(*args, **kwargs)
         # trazendo o display para esta classe, para os botões terem acesso ao display
         self.display = display
+        self.info = info
+        self._equacao = ''
 
         # máscara com o mapeamento dos botões da calculadora
         self._mascara = [
@@ -33,6 +36,15 @@ class GridBotoes(QGridLayout):
         ]
         # criar os botões
         self._adicionar_botoes()
+
+    @property
+    def equacao(self):
+        return self._equacao
+
+    @equacao.setter
+    def equacao(self, valor: str):
+        self._equacao = valor
+        self.info = valor
 
     def _adicionar_botoes(self) -> None:
         # percorrendo todas as listas da máscara
