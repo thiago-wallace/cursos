@@ -1,11 +1,21 @@
+from PySide6.QtWidgets import QApplication, QMainWindow, QWidget, QVBoxLayout, QPushButton, QMessageBox
 
-dicionario = dict(
-    x=4,
-)
+app = QApplication()
+janela = QMainWindow()
+central = QWidget()
+v_layout = QVBoxLayout()
+janela.setCentralWidget(central)
+central.setLayout(v_layout)
+
+botao = QPushButton('Botão')
+v_layout.addWidget(botao)
+
+botao.clicked.connect(lambda: print('123'))
+botao.clicked.connect(lambda: print('456'))
+botao.clicked.connect(lambda: print('789\n'))
+botao.clicked.connect(lambda: QMessageBox.information(
+    central, 'ola', 'já chega né?!'))
 
 
-def somar(x=0, y=0, z=0):
-    return x+y+z
-
-
-print(somar(**dicionario))
+janela.show()
+app.exec()

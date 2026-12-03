@@ -21,10 +21,13 @@ class Botao(QPushButton):
 class GridBotoes(QGridLayout):
     def __init__(self, display: Display, info: Info, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # trazendo o display para esta classe, para os botões terem acesso ao display
+        # trazendo o display e o info para esta classe, para os botões terem acesso ao display e info
         self.display = display
         self.info = info
+        # variável para guardar a equação atual (em str)
         self._equacao = ''
+        # iniciar variáveis para guardar os valores da esquerda, direira e da operação matemática
+        self._reiniciar_valores()
 
         # máscara com o mapeamento dos botões da calculadora
         self._mascara = [
@@ -37,14 +40,16 @@ class GridBotoes(QGridLayout):
         # criar os botões
         self._adicionar_botoes()
 
+    # getter para a variável _equacao
     @property
     def equacao(self):
         return self._equacao
+    # setter para a variável _equacao, alterando também o info
 
     @equacao.setter
     def equacao(self, valor: str):
         self._equacao = valor
-        self.info = valor
+        self.info.setText(valor)
 
     def _adicionar_botoes(self) -> None:
         # percorrendo todas as listas da máscara
@@ -59,11 +64,17 @@ class GridBotoes(QGridLayout):
                         self.addWidget(botao, i, j, 1, 2)
                     else:
                         self.addWidget(botao, i, j, 1, 1)
-                    # configurar cssClass para os botões que não são número nem ponto
+                    # configurar botões que não são número nem ponto (botões especiais)
                     if texto_botao not in DIGIT_BUTTON:
+                        # configurar Property cssClass
                         botao.setProperty('cssClass', 'specialButton')
-                    # configurando uma ação para o botão
-                    slot_botao = self._executar(self._digitar_display, botao)
+                        # configurando uma ação para o botão
+                        slot_botao = self._executar(self._acao_especial, botao)
+                    # configurar botões de número e ponto (botões digitadores)
+                    else:
+                        # configurando uma ação para o botão
+                        slot_botao = self._executar(
+                            self._digitar_display, botao)
                     botao.clicked.connect(slot_botao)
 
     def _executar(self, metodo, *args, **kwargs):
@@ -78,3 +89,30 @@ class GridBotoes(QGridLayout):
         # apenar se o conteúdo atual do display for um número válido, aplicar no display
         if validar_numero(display_atual):
             self.display.setText(display_atual)
+
+    def _acao_especial(self, botao: Botao):
+        if botao.text() == 'C':
+            self._limpar()
+
+        if botao.text() in '+-*/':
+            self._configurar_operacao(botao.text())
+
+    def _limpar(self):
+        self.display.clear()
+        self._reiniciar_valores()
+        self.equacao = ''
+
+    # iniciar (ou reiniciar) variáveis para guardar os valores da esquerda, direira e da operação matemática
+    def _reiniciar_valores(self):
+        self._esquerda: float | None = None
+        self._direita: float | None = None
+        self._operador: str | None = None
+
+    def _configurar_operacao(self, operador: str):
+        if self._esquerda is None and not validar_numero(self.display.text()):
+            return
+        if self._esquerda is None:
+            self._esquerda = float(self.display.text())
+        self._operador = operador
+        self.equacao = f'{self._esquerda} {self._operador} ?'
+        self.display.clear()
