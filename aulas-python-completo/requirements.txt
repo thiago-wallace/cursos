@@ -14,6 +14,7 @@ certifi==2026.10.23
 cffi==2.1.1
 charset-normalizer==3.5.2
 comm==0.2.3
+darkdetect==0.8.0
 debugpy==1.8.22
 defusedxml==0.7.1
 et_xmlfile==2.0.0
@@ -72,6 +73,7 @@ pycparser==3.12
 Pygments==2.21.0
 PyMySQL==1.0.2
 PyPDF2==3.0.1
+PyQtDarkTheme-fork==2.3.6
 PySide6==6.12.0
 PySide6_Addons==6.12.0
 PySide6_Essentials==6.12.0
