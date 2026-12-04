@@ -1,5 +1,6 @@
 from PySide6.QtWidgets import QPushButton, QGridLayout
 from PySide6.QtCore import Slot
+from math import pow
 from const import BUTTON_SIZE, MEDIUM_FONT_SIZE, DIGIT_BUTTON
 from display import Display
 from func_utils import validar_numero
@@ -94,8 +95,11 @@ class GridBotoes(QGridLayout):
         if botao.text() == 'C':
             self._limpar()
 
-        if botao.text() in '+-*/':
+        if botao.text() in '+-*/^':
             self._configurar_operacao(botao.text())
+
+        if botao.text() == '=':
+            self._efetuar_conta()
 
     def _limpar(self):
         self.display.clear()
@@ -109,10 +113,52 @@ class GridBotoes(QGridLayout):
         self._operador: str | None = None
 
     def _configurar_operacao(self, operador: str):
-        if self._esquerda is None and not validar_numero(self.display.text()):
-            return
-        if self._esquerda is None:
-            self._esquerda = float(self.display.text())
-        self._operador = operador
-        self.equacao = f'{self._esquerda} {self._operador} ?'
+        # coletar valor do display, e depois limpar o display
+        texto_display = self.display.text()
         self.display.clear()
+        # validar se o valor da esquerda está vazio e se o valor do display é inválido
+        if self._esquerda is None and not validar_numero(texto_display):
+            return
+        # validar apenas se o valor da esquerda está vazio
+        # caso sim: passar o valor do display para o valor da esquerda
+        # caso não: manter o valor da esquerda como está (mesmo se tiver outro valor no display)
+        if self._esquerda is None:
+            self._esquerda = float(texto_display)
+        # coletar o operador
+        self._operador = operador
+        # configurar o valor da esquerda e o operador na equação
+        self.equacao = f'{self._esquerda} {self._operador} ???'
+
+    def _efetuar_conta(self):
+        # coletar valor do display, e depois limpar o display
+        texto_display = self.display.text()
+        self.display.clear()
+        # validar se o valor do display é inválido ou se o valor da esquerda está vazio
+        if not validar_numero(texto_display) or self._esquerda is None:
+            return
+        # passar o valor do display para o valor da direita
+        self._direita = float(texto_display)
+        # configurar o valor da esquerda, o operador e o valor da direita na equação
+        self.equacao = f'{self._esquerda} {self._operador} {self._direita}'
+        try:
+            # se a operação for potência, fazer a conta pelo método math.pow
+            if '^' in self.equacao:
+                resultado = pow(self._esquerda, self._direita)
+            # se for outras operações, fazer a conta pelo método eval, passando a equação no parâmetro
+            else:
+                resultado = eval(self.equacao)
+            resposta = f'{self.equacao} = {resultado}'
+        except ZeroDivisionError:
+            # exceção caso tenha divisão por zero (que não existe)
+            resultado = 0.0
+            resposta = f'{self.equacao} = 🚫'
+        except OverflowError:
+            # exceção caso o valor do resultado seja muito grande, a ponto de esgotar a memória RAM
+            resultado = 0.0
+            resposta = f'{self.equacao} = ???'
+        # exibir equação e o resultado no info e no console
+        self.info.setText(resposta)
+        print(resposta)
+        # passando o resultado para ser o novo valor da esquerda, preparando para a próxima conta
+        self._esquerda = float(resultado)
+        self._direita = None
