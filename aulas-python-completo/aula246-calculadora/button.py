@@ -5,6 +5,7 @@ from const import BUTTON_SIZE, MEDIUM_FONT_SIZE, DIGIT_BUTTON
 from display import Display
 from func_utils import validar_numero
 from info import Info
+from main_window import JanelaPrincipal
 
 
 class Botao(QPushButton):
@@ -20,9 +21,10 @@ class Botao(QPushButton):
 
 
 class GridBotoes(QGridLayout):
-    def __init__(self, display: Display, info: Info, *args, **kwargs):
+    def __init__(self, janela: JanelaPrincipal, display: Display, info: Info, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # trazendo o display e o info para esta classe, para os botões terem acesso ao display e info
+        # trazendo a janela, o display e o info para esta classe, para os botões terem acesso ao display, info e janela
+        self.janela = janela
         self.display = display
         self.info = info
         # variável para guardar a equação atual (em str)
@@ -101,6 +103,9 @@ class GridBotoes(QGridLayout):
         if botao.text() == '=':
             self._efetuar_conta()
 
+        if botao.text() == '<':
+            self.display.backspace()
+
     def _limpar(self):
         self.display.clear()
         self._reiniciar_valores()
@@ -152,13 +157,25 @@ class GridBotoes(QGridLayout):
             # exceção caso tenha divisão por zero (que não existe)
             resultado = 0.0
             resposta = f'{self.equacao} = 🚫'
+            self.caixa_mensagem('Não existe divisão por zero')
         except OverflowError:
             # exceção caso o valor do resultado seja muito grande, a ponto de esgotar a memória RAM
             resultado = 0.0
             resposta = f'{self.equacao} = ???'
+            self.caixa_mensagem(
+                'Cálculo abortado', 'Cálculo pode ultrapassar a capacidade da memória')
         # exibir equação e o resultado no info e no console
         self.info.setText(resposta)
         print(resposta)
         # passando o resultado para ser o novo valor da esquerda, preparando para a próxima conta
         self._esquerda = float(resultado)
         self._direita = None
+
+    def caixa_mensagem(self, msg_principal: str, msg_informativa: str | None = None):
+        msg_box = self.janela.gerar_caixa_mensagem()
+        msg_box.setIcon(msg_box.Icon.Critical)
+        msg_box.setWindowTitle(self.janela.windowTitle())
+        msg_box.setText(msg_principal)
+        if msg_informativa is not None:
+            msg_box.setInformativeText(msg_informativa)
+        msg_box.exec()

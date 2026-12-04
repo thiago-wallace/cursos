@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QLayout
+from PySide6.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QLayout, QMessageBox
 from PySide6.QtGui import QIcon
 from const import ICON_CALC
 
@@ -28,3 +28,6 @@ class JanelaPrincipal(QMainWindow):
 
     def adicionar_layout(self, layout: QLayout) -> None:
         self.v_layout.addLayout(layout)
+
+    def gerar_caixa_mensagem(self):
+        return QMessageBox(self)
