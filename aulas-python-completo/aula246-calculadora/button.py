@@ -43,10 +43,16 @@ class GridBotoes(QGridLayout):
         # criar os botões
         self._adicionar_botoes()
 
+        self.display.tecla_enter_pressed.connect(self._efetuar_conta)
+        self.display.tecla_delete_pressed.connect(self.display.backspace)
+        self.display.tecla_esc_pressed.connect(self._limpar)
+
     # getter para a variável _equacao
+
     @property
     def equacao(self):
         return self._equacao
+
     # setter para a variável _equacao, alterando também o info
 
     @equacao.setter

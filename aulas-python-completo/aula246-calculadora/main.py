@@ -12,15 +12,21 @@ if __name__ == '__main__':
     # aplicar tema
     aplicar_tema()
 
+    # adicionar Info(QLabel)
     info = Info()
     window.adicionar_widget(info)
 
+    # adicionar Display(QLineEdit)
     display = Display()
     window.adicionar_widget(display)
 
+    # adicionar GridBotoes(QGridLayout),
+    # colocando no GridBotoes a janela, display e info
     grid = GridBotoes(window, display, info)
     window.adicionar_layout(grid)
 
+    # ajustar tamanho da janela de acordo com os elementos, e fixar a janela
     window.fixar_janela()
+
     window.show()
     app.exec()
