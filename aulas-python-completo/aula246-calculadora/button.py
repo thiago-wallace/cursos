@@ -43,18 +43,19 @@ class GridBotoes(QGridLayout):
         # criar os botões
         self._adicionar_botoes()
 
+        # ações para os eventos do teclado
         self.display.tecla_enter_pressed.connect(self._efetuar_conta)
         self.display.tecla_delete_pressed.connect(self.display.backspace)
         self.display.tecla_esc_pressed.connect(self._limpar)
+        self.display.tecla_numerica_pressed.connect(self._digitar_display)
+        self.display.tecla_operador_pressed.connect(self._configurar_operacao)
 
     # getter para a variável _equacao
-
     @property
     def equacao(self):
         return self._equacao
 
     # setter para a variável _equacao, alterando também o info
-
     @equacao.setter
     def equacao(self, valor: str):
         self._equacao = valor
@@ -83,8 +84,11 @@ class GridBotoes(QGridLayout):
                     else:
                         # configurando uma ação para o botão
                         slot_botao = self._executar(
-                            self._digitar_display, botao)
+                            self._digitar_display, botao.text())
                     botao.clicked.connect(slot_botao)
+                    # configurado uma segunda ação para todos os botões:
+                    # sempre que um botão for clicado, o focus volta para o display
+                    botao.clicked.connect(self.display.setFocus)
 
     def _executar(self, metodo, *args, **kwargs):
         @Slot()
@@ -92,9 +96,9 @@ class GridBotoes(QGridLayout):
             return metodo(*args, **kwargs)
         return inner_slot
 
-    def _digitar_display(self, botao: Botao) -> None:
+    def _digitar_display(self, digito_botao: str) -> None:
         # atualizando o display com o dígito novo (sem aplicar ainda no display)
-        display_atual = self.display.text() + botao.text()
+        display_atual = self.display.text() + digito_botao
         # apenar se o conteúdo atual do display for um número válido, aplicar no display
         if validar_numero(display_atual):
             self.display.setText(display_atual)
@@ -167,7 +171,7 @@ class GridBotoes(QGridLayout):
         except OverflowError:
             # exceção caso o valor do resultado seja muito grande, a ponto de esgotar a memória RAM
             resultado = 0.0
-            resposta = f'{self.equacao} = ???'
+            resposta = f'{self.equacao} = ❓'
             self.caixa_mensagem(
                 'Cálculo abortado', 'Cálculo pode ultrapassar a capacidade da memória')
         # exibir equação e o resultado no info e no console
