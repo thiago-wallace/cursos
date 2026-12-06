@@ -1,21 +1,11 @@
-from PySide6.QtWidgets import QApplication, QMainWindow, QWidget, QVBoxLayout, QPushButton, QMessageBox
+from decimal import Decimal
 
-app = QApplication()
-janela = QMainWindow()
-central = QWidget()
-v_layout = QVBoxLayout()
-janela.setCentralWidget(central)
-central.setLayout(v_layout)
+x = 0**0
+y = Decimal('0') ** Decimal('0')
 
-botao = QPushButton('Botão')
-v_layout.addWidget(botao)
-
-botao.clicked.connect(lambda: print('123'))
-botao.clicked.connect(lambda: print('456'))
-botao.clicked.connect(lambda: print('789\n'))
-botao.clicked.connect(lambda: QMessageBox.information(
-    central, 'ola', 'já chega né?!'))
+print(x)
+print(y)
 
 
-janela.show()
-app.exec()
+print(len(str(x)))
+print(len(str(y)))

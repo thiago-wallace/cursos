@@ -14,6 +14,7 @@ class Display(QLineEdit):
     tecla_esc_pressed = Signal()
     tecla_numerica_pressed = Signal(str)
     tecla_operador_pressed = Signal(str)
+    tecla_inverter_pressed = Signal()
 
     def configurar(self):
         # tamanho da fonte
@@ -33,7 +34,6 @@ class Display(QLineEdit):
 
     def keyPressEvent(self, evento: QKeyEvent) -> None:
         texto = evento.text().strip()
-        print(evento, texto)
 
         # condições:
         # se o usuário digitar Enter, Return ou Igual
@@ -46,6 +46,8 @@ class Display(QLineEdit):
         # se o usuário digitar + - * / ^
         pressionado_operador = evento.key() == Qt.Key.Key_Plus or evento.key() == Qt.Key.Key_Minus or evento.key(
         ) == Qt.Key.Key_Asterisk or evento.key() == Qt.Key.Key_Slash or evento.key() == Qt.Key.Key_Dead_Circumflex
+        # se o usuário digitar N
+        pressionado_inverter = evento.key() == Qt.Key.Key_N
 
         if pressionado_enter:
             self.tecla_enter_pressed.emit()
@@ -61,6 +63,9 @@ class Display(QLineEdit):
             if evento.key() == Qt.Key.Key_Dead_Circumflex:
                 texto = '^'
             self.tecla_operador_pressed.emit(texto)
+            return evento.ignore()
+        if pressionado_inverter:
+            self.tecla_inverter_pressed.emit()
             return evento.ignore()
 
         # se o texto estiver vazio, ignorar e não fazer nada

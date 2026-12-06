@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QPushButton, QGridLayout
 from PySide6.QtCore import Slot
-from math import pow
+from decimal import Decimal, InvalidOperation, Overflow
 from const import BUTTON_SIZE, MEDIUM_FONT_SIZE, DIGIT_BUTTON
 from display import Display
 from func_utils import validar_numero
@@ -38,7 +38,7 @@ class GridBotoes(QGridLayout):
             ['7', '8', '9', '*'],
             ['4', '5', '6', '-'],
             ['1', '2', '3', '+'],
-            ['0', '', '.', '='],
+            ['0', '.', 'N', '='],
         ]
         # criar os botões
         self._adicionar_botoes()
@@ -49,6 +49,7 @@ class GridBotoes(QGridLayout):
         self.display.tecla_esc_pressed.connect(self._limpar)
         self.display.tecla_numerica_pressed.connect(self._digitar_display)
         self.display.tecla_operador_pressed.connect(self._configurar_operacao)
+        self.display.tecla_inverter_pressed.connect(self._inverter_sinal)
 
     # getter para a variável _equacao
     @property
@@ -68,12 +69,8 @@ class GridBotoes(QGridLayout):
                 # criar um botão apenas se o texto do botão não estiver vazio
                 if texto_botao:
                     botao = Botao(texto_botao)
-                    # o botão 0 deverá ocupar o espaço de dois botões na horizontal
-                    # demais botões ocuparão o espaço normal
-                    if texto_botao == '0':
-                        self.addWidget(botao, i, j, 1, 2)
-                    else:
-                        self.addWidget(botao, i, j, 1, 1)
+                    # adicionando o botão no layout
+                    self.addWidget(botao, i, j)
                     # configurar botões que não são número nem ponto (botões especiais)
                     if texto_botao not in DIGIT_BUTTON:
                         # configurar Property cssClass
@@ -96,6 +93,7 @@ class GridBotoes(QGridLayout):
             return metodo(*args, **kwargs)
         return inner_slot
 
+    @Slot()
     def _digitar_display(self, digito_botao: str) -> None:
         # atualizando o display com o dígito novo (sem aplicar ainda no display)
         display_atual = self.display.text() + digito_botao
@@ -116,6 +114,10 @@ class GridBotoes(QGridLayout):
         if botao.text() == '<':
             self.display.backspace()
 
+        if botao.text() == 'N':
+            self._inverter_sinal()
+
+    @Slot()
     def _limpar(self):
         self.display.clear()
         self._reiniciar_valores()
@@ -123,10 +125,11 @@ class GridBotoes(QGridLayout):
 
     # iniciar (ou reiniciar) variáveis para guardar os valores da esquerda, direira e da operação matemática
     def _reiniciar_valores(self):
-        self._esquerda: float | None = None
-        self._direita: float | None = None
+        self._esquerda: Decimal | None = None
+        self._direita: Decimal | None = None
         self._operador: str | None = None
 
+    @Slot()
     def _configurar_operacao(self, operador: str):
         # coletar valor do display, e depois limpar o display
         texto_display = self.display.text()
@@ -138,12 +141,13 @@ class GridBotoes(QGridLayout):
         # caso sim: passar o valor do display para o valor da esquerda
         # caso não: manter o valor da esquerda como está (mesmo se tiver outro valor no display)
         if self._esquerda is None:
-            self._esquerda = float(texto_display)
+            self._esquerda = Decimal(texto_display)
         # coletar o operador
         self._operador = operador
         # configurar o valor da esquerda e o operador na equação
         self.equacao = f'{self._esquerda} {self._operador} ???'
 
+    @Slot()
     def _efetuar_conta(self):
         # coletar valor do display, e depois limpar o display
         texto_display = self.display.text()
@@ -152,33 +156,42 @@ class GridBotoes(QGridLayout):
         if not validar_numero(texto_display) or self._esquerda is None:
             return
         # passar o valor do display para o valor da direita
-        self._direita = float(texto_display)
+        self._direita = Decimal(texto_display)
         # configurar o valor da esquerda, o operador e o valor da direita na equação
         self.equacao = f'{self._esquerda} {self._operador} {self._direita}'
         try:
             # se a operação for potência, fazer a conta pelo método math.pow
             if '^' in self.equacao:
-                resultado = pow(self._esquerda, self._direita)
+                resultado = self._esquerda ** self._direita
             # se for outras operações, fazer a conta pelo método eval, passando a equação no parâmetro
             else:
-                resultado = eval(self.equacao)
+                equacao_decimal = f'Decimal("{self._esquerda}") {self._operador} Decimal("{self._direita}")'
+                resultado = eval(equacao_decimal)
             resposta = f'{self.equacao} = {resultado}'
+            # caso a resposta seja muito grande, a ponto de ultrapassar o tamanho da Info, será exibido apenas o resultado
+            if len(resposta) > 36:
+                resposta = f'={resultado}'
         except ZeroDivisionError:
             # exceção caso tenha divisão por zero (que não existe)
-            resultado = 0.0
+            resultado = Decimal(0)
             resposta = f'{self.equacao} = 🚫'
             self.caixa_mensagem('Não existe divisão por zero')
-        except OverflowError:
+        except Overflow:
             # exceção caso o valor do resultado seja muito grande, a ponto de esgotar a memória RAM
-            resultado = 0.0
+            resultado = Decimal(0)
             resposta = f'{self.equacao} = ❓'
             self.caixa_mensagem(
                 'Cálculo abortado', 'Cálculo pode ultrapassar a capacidade da memória')
+        except InvalidOperation:
+            # exceção para operações inválidas, como 0 ^ 0 e 0 / 0
+            resultado = Decimal(0)
+            resposta = f'{self.equacao} = ❓'
+            self.caixa_mensagem('Operação inválida')
         # exibir equação e o resultado no info e no console
         self.info.setText(resposta)
         print(resposta)
         # passando o resultado para ser o novo valor da esquerda, preparando para a próxima conta
-        self._esquerda = float(resultado)
+        self._esquerda = Decimal(resultado)
         self._direita = None
 
     def caixa_mensagem(self, msg_principal: str, msg_informativa: str | None = None):
@@ -189,3 +202,13 @@ class GridBotoes(QGridLayout):
         if msg_informativa is not None:
             msg_box.setInformativeText(msg_informativa)
         msg_box.exec()
+
+    @Slot()
+    def _inverter_sinal(self):
+        # método para inverter o sinal do número que está no display,
+        # de negativo para positivo ou vice-versa
+        texto = self.display.text()
+        if not validar_numero(texto):
+            return
+        numero = Decimal(texto) * -1
+        self.display.setText(str(numero))
