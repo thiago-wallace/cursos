@@ -1,24 +1,33 @@
 from qdarktheme import setup_theme
-from const import PRIMARY_COLOR_1, PRIMARY_COLOR_2, PRIMARY_COLOR_3
+from const import COLORS, THEMES
+from func_utils import multiplicar_cor_hex
+
+cor = COLORS['AZUL_1']
 
 qss = f"""
     QPushButton[cssClass="specialButton"] {{
-        color: #fff;
-        background: {PRIMARY_COLOR_1};
+        color: #FFFFFF;
+        background: {cor};
     }}
     QPushButton[cssClass="specialButton"]:hover {{
-        color: #fff;
-        background: {PRIMARY_COLOR_2};
+        color: #FFFFFF;
+        background: {multiplicar_cor_hex(cor, 0.8)};
     }}
     QPushButton[cssClass="specialButton"]:pressed {{
-        color: #fff;
-        background: {PRIMARY_COLOR_3};
+        color: #FFFFFF;
+        background: {multiplicar_cor_hex(cor, 0.6)};
     }}
 """
 
 tema = {
-    'theme': 'dark',
-    'custom_colors': {'primary': PRIMARY_COLOR_1},
+    'theme': THEMES[0],
+    'custom_colors': {
+        'primary': cor,
+        '[light]': {
+            'background': "#DDDDDD",
+            'border': cor,
+        },
+    },
     'additional_qss': qss,
 }
 

@@ -1,11 +1,11 @@
 from decimal import Decimal
 
-x = 0**0
-y = Decimal('0') ** Decimal('0')
+x = '10'
+y = '1000'
+z = '3'
 
-print(x)
-print(y)
+conta_a = Decimal(x) ** Decimal(y)
+conta_b = Decimal(x) / Decimal(3)
 
-
-print(len(str(x)))
-print(len(str(y)))
+print(conta_a % 1)
+print(conta_b % 1)

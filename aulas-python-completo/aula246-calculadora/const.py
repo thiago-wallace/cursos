@@ -1,5 +1,4 @@
 from pathlib import Path
-from func_utils import multiplicar_cor_hex
 
 # caminho do icon / logo
 ROOT = Path(__file__).parent
@@ -14,9 +13,18 @@ DISPLAY_WIDTH = 400
 BUTTON_SIZE = 70
 
 # cores
-PRIMARY_COLOR_1 = "#0088CC"
-PRIMARY_COLOR_2 = multiplicar_cor_hex(PRIMARY_COLOR_1, 0.8)
-PRIMARY_COLOR_3 = multiplicar_cor_hex(PRIMARY_COLOR_1, 0.6)
+COLORS = dict(
+    AZUL_1="#0088CC",
+    PRATA='#888888',
+    OURO='#888800',
+    LARANJA='#FF6600',
+    VERDE='#008800',
+    AZUL_2="#0066CC",
+    VERMELHO='#CC2222',
+    ROXO='#8800CC',
+    AZUL_3="#2222CC",
+)
+THEMES = 'dark', 'light', 'auto'
 
 # números e ponto (Para checar os botões)
 DIGIT_BUTTON = '0123456789.'

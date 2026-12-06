@@ -168,9 +168,16 @@ class GridBotoes(QGridLayout):
                 equacao_decimal = f'Decimal("{self._esquerda}") {self._operador} Decimal("{self._direita}")'
                 resultado = eval(equacao_decimal)
             resposta = f'{self.equacao} = {resultado}'
-            # caso a resposta seja muito grande, a ponto de ultrapassar o tamanho da Info, será exibido apenas o resultado
+            # caso a resposta seja muito grande, a ponto de ultrapassar o tamanho da Info:
             if len(resposta) > 36:
-                resposta = f'={resultado}'
+                # se o resultado for menor ou igual a 10 elevado a 9
+                if resultado <= 10 ** 9:
+                    # será exibido a equação com o resultado arredondado em 10 casas decimais
+                    resposta = f'{self.equacao} = {resultado:.9f}'
+                # se o resultado for maior que 10 elevado a 9
+                else:
+                    # será exibido apenas o resultado sem a equação
+                    resposta = f'={resultado}'
         except ZeroDivisionError:
             # exceção caso tenha divisão por zero (que não existe)
             resultado = Decimal(0)
