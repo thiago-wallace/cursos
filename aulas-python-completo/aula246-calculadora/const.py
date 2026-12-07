@@ -15,14 +15,16 @@ BUTTON_SIZE = 70
 # cores
 COLORS = dict(
     AZUL_1="#0088CC",
-    PRATA='#888888',
-    OURO='#888800',
+    CINZA='#888888',
+    DOURADO='#888800',
     LARANJA='#FF6600',
-    VERDE='#008800',
+    VERDE_1='#008800',
+    VERDE_2='#008888',
     AZUL_2="#0066CC",
     VERMELHO='#CC2222',
-    ROXO='#8800CC',
+    ROXO='#8822CC',
     AZUL_3="#2222CC",
+    AMARELO='#AAAA00',
 )
 THEMES = 'dark', 'light', 'auto'
 

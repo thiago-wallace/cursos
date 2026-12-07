@@ -2,4 +2,6 @@
 __pycache__
 .env
 drivers
+build
+dist
 modelos_exemplos
