@@ -10,5 +10,9 @@ pyside6-designer
 Windows e MAC: https://build-system.fman.io/qt-designer-download
 Linux (Flatpak): https://flathub.org/pt/apps/io.qt.Designer
 
+# após criar a janela no qt-designer e salvar o arquivo .ui (exemplo: window.ui), poderemos converter
+    este arquivo .ui em .py com o seguinte comando:
+pyside6-uic arquivo.ui -o arquivo.py    
 
 '''
+# exemplo na pasta aula248-qtdesigner
