@@ -9,6 +9,8 @@ pyside6-designer
 - alternativas para baixar o qt-designer separadamente (não oficial)
 Windows e MAC: https://build-system.fman.io/qt-designer-download
 Linux (Flatpak): https://flathub.org/pt/apps/io.qt.Designer
+Obs: No KDE-Plasma, o qt-designer já vem instalado por padrão junto com o qt, como dependência do plasma
+abrir o app via comando: designer6 (Arch Linux com KDE Plasma)
 
 # após criar a janela no qt-designer e salvar o arquivo .ui (exemplo: window.ui), poderemos converter
     este arquivo .ui em .py com o seguinte comando:
