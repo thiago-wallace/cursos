@@ -1,11 +1,16 @@
-from decimal import Decimal
+class Numero():
+    def __init__(self) -> None:
+        self.x = 5
+        ...
 
-x = '10'
-y = '1000'
-z = '3'
+    def mudar_numero(self):
+        self.x = 10
 
-conta_a = Decimal(x) ** Decimal(y)
-conta_b = Decimal(x) / Decimal(3)
 
-print(conta_a % 1)
-print(conta_b % 1)
+num = Numero()
+
+
+num.mudar_numero()
+
+
+print(num.x)
