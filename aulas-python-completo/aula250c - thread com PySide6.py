@@ -2,7 +2,7 @@
 # exemplo fora da aula
 # exemplo criando uma classe e herdando de Thread
 # obs: é considerado má prática manipular um widget por uma Thread secundária, o correto é manipular os widgets pela Thread principal,
-#   e comunicar-se utilizando Signal (conforme exemplo D desta aula)
+#   e comunicar-se utilizando Signal (conforme do exemplo D em diante)
 
 from PySide6.QtWidgets import QApplication, QWidget
 from aula250_ui import Ui_widget
