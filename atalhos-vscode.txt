@@ -16,6 +16,9 @@ duplica o cursor
 ctrl + espaço
 Mostra as sugestões de preenchimento
 
+ctrl + shift + i
+formata o arquivo (semelhante ao formatOnSave quando salvamos o arquivo)
+
 ---------------------------------------------------------------------------------------------------
 HTML
 
