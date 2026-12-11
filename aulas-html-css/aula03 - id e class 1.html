@@ -1,0 +1,47 @@
+<!-- id e class 1 -->
+<!--
+id: é o identificador do elemento, semelhante ao nome da variável na programação. O id não pode se repetir, ou seja, cada id
+    é único de cada elemento, e cada elemento só tem um único id.
+class: usado também para identificar o elemento, porém a class pode se repetir, ou seja, vários elementos podem ter uma mesma
+    class e um elemento pode ter várias class.
+
+<style> Tag onde entra o código CSS, essa Tag fica dentro do <head>
+-->
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 03</title>
+    <style>
+        /* todos os elementos h1 ficarão com o fundo vermelho */
+        h1 {
+            background: red;
+        }
+
+        /* todos os elementos p ficarão com o fundo azul */
+        p {
+            background: blue;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- neste h1, foi atribuído um id, e duas classes: 'fundo-vermelho' e 'borda-esquerda'. As classes são separadas por espaço -->
+    <h1 id="cabecalho-um" class="fundo-vermelho borda-esquerda">
+        Cabeçalho 1
+    </h1>
+    <!-- neste h1, foi atribuído um id, e uma classe -->
+    <h1 id="cabecalho-dois" class="fundo-vermelho">
+        Cabeçalho 2
+    </h1>
+    <p>
+        Um texto qualquer
+    </p>
+
+</body>
+
+</html>

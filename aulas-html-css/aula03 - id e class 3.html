@@ -1,0 +1,63 @@
+<!-- id e class 3 -->
+<!--
+id: é o identificador do elemento, semelhante ao nome da variável na programação. O id não pode se repetir, ou seja, cada id
+    é único de cada elemento, e cada elemento só tem um único id.
+class: usado também para identificar o elemento, porém a class pode se repetir, ou seja, vários elementos podem ter uma mesma
+    class e um elemento pode ter várias class.
+
+<style> Tag onde entra o código CSS, essa Tag fica dentro do <head>
+-->
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 03</title>
+    <style>
+        /*
+        para especificar elementos pelo nome da classe, utilizamos o ponto .
+        para especificar elementos pelo nome do id, utilizamos o jogo da velha #
+        */
+        /* o elemento com id cabecalho-um ficará com o fundo roxo */
+        #cabecalho-um {
+            background: purple;
+        }
+
+        /* todos os elementos com class fundo-vermelho ficarão com o fundo vermelho
+        Exceção ao cabecalho-um, pois o mesmo já tinha sido definido pelo id, e no CSS
+        o id tem preferência sobre a class */
+        .fundo-vermelho {
+            background: red;
+        }
+
+        /* todos os elementos com class fonte-branco ficarão com a letra branca*/
+        .fonte-branco {
+            color: white;
+        }
+
+        /* todos os elementos 'p' ficarão com a letra amarela*/
+        p {
+            color: yellow;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- neste h1, foi atribuído um id, e duas classes: 'fundo-vermelho' e 'fonte-branco'. As classes são separadas por espaço -->
+    <h1 id="cabecalho-um" class="fundo-vermelho fonte-branco">
+        Cabeçalho 1
+    </h1>
+    <!-- neste h1, foi atribuído um id, e uma classe -->
+    <h1 id="cabecalho-dois" class="fundo-vermelho">
+        Cabeçalho 2
+    </h1>
+    <p class="fundo-vermelho">
+        Um texto qualquer
+    </p>
+
+</body>
+
+</html>
