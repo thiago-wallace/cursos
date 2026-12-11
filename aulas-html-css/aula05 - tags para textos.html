@@ -1,0 +1,92 @@
+<!-- tags para textos -->
+<!--
+Tags de formatação:
+<b> Deixar o texto em negrito
+<i> Deixar o texto em itálico
+<s> Deixar o texto com um risco no meio
+<u> Deixar o texto sublinhado
+
+Tags de semântica:
+<strong> deixar a palavra com mais força no contexto do texto
+<em> deixar a palavra ou o texto com mais ênfase
+<del> indicar que aquele texto está sendo apagado
+<ins> indicar que aquele texto está sendo inserido
+
+Outras tags:
+<a href="URL"> Link para outra página/site
+<a href="URL" target="_blank"> Link para outra página/site, abrindo em uma nova aba
+<img src="arquivo/url" alt="descrição da imagem"> Adiciona uma imagem na página (Tag sem corpo, não possui fechamento)
+<small> deixa o texto um pouco menor
+<sup> usado para colocar um número elevado. Exemplo: 2^2: 2<sup>2</sup>
+<sub> usado para colocar um número abaixado. Exemplo: H2O: H<sub>2</sub>O
+<br> quebrar linha
+<q> usado para marcar um texto como citação, colocando o texto entre aspas duplas
+<q cite="url"> usado para marcar um texto como citação, e colocando a url de referência da citação
+
+
+Diferença entre <b> e <strong>
+https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/strong
+
+Qualificar Links externos para o Google
+https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links?hl=pt-br
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 05</title>
+
+    <style>
+        .logo {
+            width: 50px;
+            height: 44px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 style="background: lightblue;">Título 1</h1>
+    <p>
+        <b>Lorem</b> <strong>dolor</strong> <i>sit amet</i> <em>adipisicing</em> elit. Voluptatem ducimus ea quae, earum
+        et repellendus saepe
+        culpa dolorum alias soluta veritatis accusantium odio, sit explicabo molestiae voluptas labore, unde fuga?
+        <a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/strong">Abrir link na mesma
+            aba</a>
+        <a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/strong" target="_blank">Abrir link
+            em outra aba</a>
+
+        <!-- Adicionar imagem, ajustando o tamanho diretamente nos atributos -->
+        <img src="https://cdn.worldvectorlogo.com/logos/mdn.svg" alt="Logo azul da MDN" width="50" height="44">
+
+        <!-- Adicionar imagem, ajustando o tamanho pelo atributo style (CSS) -->
+        <img src="https://cdn.worldvectorlogo.com/logos/mdn.svg" alt="Logo azul da MDN"
+            style="width: 50px; height: 44px;">
+
+        <!-- Adicionar imagem, ajustando o tamanho pela classe, selecionando a classe no <head> na tag <style> (CSS) -->
+        <img class="logo" src="https://cdn.worldvectorlogo.com/logos/mdn.svg" alt="Logo azul da MDN">
+    </p>
+    <p>
+        Lorem ipsum dolor, <del>vermelho</del> <ins>azul</ins>, sit amet <s>consectetur</s> <u>adipisicing</u>
+        <small>elit</small>.
+        Error, sit repellat! <q>Minus error rerum quod illum</q>,
+        consequatur laboriosam repellat quibusdam inventore laborum repudiandae nam aliquam minima asperiores, delectus
+        quae eius? 2<sup>2</sup>, H<sub>2</sub>O<br>
+        <q cite="https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/strong">strong é um estado lógico,
+            e bold é um estado físico. Estados lógicos separam apresentação do conteúdo, e ao fazer isso permitem que
+            ele seja expresso de várias maneiras diferentes. Possivelmente em vez de renderizar um texto como negrito
+            você queira renderizá-lo vermelho, ou num tamanho diferente, ou sublinhado, ou seja lá o que for. Faz mais
+            sentido mudar as propriedades de apresentação de strong do que bold. Isto porque bold é um estado físico;
+            não há separação entre a apresentação e o conteúdo, e fazer com que bold faça qualquer outra coisa diferente
+            de deixar o texto em negrito seria confuso e ilógico.</q><br>
+
+        <!-- Adicionar um link externo em uma imagem, colocando a tag <img> dentro da tag <a> -->
+        <a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/strong" target="_blank">
+            <img class="logo" src="https://cdn.worldvectorlogo.com/logos/mdn.svg" alt="Logo azul da MDN">
+        </a>
+    </p>
+</body>
+
+</html>
