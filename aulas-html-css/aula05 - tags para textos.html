@@ -19,10 +19,20 @@ Outras tags:
 <small> deixa o texto um pouco menor
 <sup> usado para colocar um número elevado. Exemplo: 2^2: 2<sup>2</sup>
 <sub> usado para colocar um número abaixado. Exemplo: H2O: H<sub>2</sub>O
-<br> quebrar linha
+<br> quebrar linha (Tag sem corpo)
 <q> usado para marcar um texto como citação, colocando o texto entre aspas duplas
 <q cite="url"> usado para marcar um texto como citação, e colocando a url de referência da citação
+<code> usado para indicar que aquele texto é um código de programação. Por padrão, usa uma fonte monospace
+<span> é um conteiner genérico inline, usado para organizar ou agrupar um texto ou um trecho, sem quebrar a semântica. Pode ser usada
+    também para aplicar style naquele trecho, ou colocar uma classe naquele trecho para receber CSS.
 
+Tags que não podem ir dentro do parágrafo <p>
+<blockquote cite="url"> criar um bloco de citação, colocando o texto com espaçamento, pode ou não conter cite="url", assim como o <q>
+<hr> linha na horizontal (Tag sem corpo)
+<pre> bloco de texto com espaçamentos e quebra de linhas pré formatadas. Se combinada com <code>, pode exibir um bloco de código de
+    programação.
+<div> é um conteiner genérico em bloco, usado para organizar ou agrupar um texto ou um trecho, sem quebrar a semântica. Pode ser usada
+    também para aplicar style naquele trecho, ou colocar uma classe naquele trecho para receber CSS.
 
 Diferença entre <b> e <strong>
 https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/strong
@@ -43,6 +53,10 @@ https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-lin
         .logo {
             width: 50px;
             height: 44px;
+        }
+
+        .vermelho {
+            color: red;
         }
     </style>
 </head>
@@ -87,6 +101,35 @@ https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-lin
             <img class="logo" src="https://cdn.worldvectorlogo.com/logos/mdn.svg" alt="Logo azul da MDN">
         </a>
     </p>
+    <hr>
+    <blockquote cite="https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/strong">
+        strong é um estado lógico,
+        e bold é um estado físico. Estados lógicos separam apresentação do conteúdo, e ao fazer isso permitem que
+        ele seja expresso de várias maneiras diferentes. Possivelmente em vez de renderizar um texto como negrito
+        você queira renderizá-lo vermelho, ou num tamanho diferente, ou sublinhado, ou seja lá o que for. Faz mais
+        sentido mudar as propriedades de apresentação de strong do que bold. Isto porque bold é um estado físico;
+        não há separação entre a apresentação e o conteúdo, e fazer com que bold faça qualquer outra coisa diferente
+        de deixar o texto em negrito seria confuso e ilógico.
+    </blockquote>
+    <code>console.log()</code>
+    <p>
+        <span class="vermelho">Lorem</span> <span style="color: green;">ipsum dolor</span>, sit amet consectetur
+        adipisicing elit. Quibusdam, dolorem. Culpa rerum dolor nesciunt debitis
+        accusamus itaque, quis, quam exercitationem esse labore ad dolore doloremque eaque assumenda illum? Accusantium,
+        repellat.
+    </p>
+    <pre>
+        <code>
+nome = input('Digite o seu nome: ')
+idade = input('Digite a sua idade: ')
+
+print('Olá ' + nome + '! ' + 'Hoje você tem ' + idade + ' anos de idade.')
+        </code>
+    </pre>
+    <div class="vermelho">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse ratione, at perspiciatis cumque minima molestias
+        quibusdam magnam, facere odit aliquid ad rerum nulla? Facilis rem atque dolores. Corrupti, aspernatur ipsum?
+    </div>
 </body>
 
 </html>

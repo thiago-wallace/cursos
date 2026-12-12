@@ -3,6 +3,5 @@ Extensões instaladas explicitamente no vscode:
 ms-python.python
 ms-python.autopep8
 qwtel.sqlite-viewer
-
-Extensões conhecidas no vscode:
 ritwickdey.liveserver
+ms-vscode.cpptools
