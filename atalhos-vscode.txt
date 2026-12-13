@@ -1,7 +1,7 @@
 F2
 Renomeia a variável nos lugares em que ela é utilizada
 
-ctrl + ; (no Windows) ctrl + / (No Linux)
+ctrl + ; (Windows) ctrl + / (Linux)
 Comenta ou descomenta as linhas selecionadas
 
 alt + Seta para Cima ou para Baixo
@@ -16,7 +16,7 @@ duplica o cursor
 ctrl + espaço
 Mostra as sugestões de preenchimento
 
-ctrl + shift + i
+ctrl + shift + i (Linux) / alt + shift + f (Windows)
 formata o arquivo (semelhante ao formatOnSave quando salvamos o arquivo)
 
 ---------------------------------------------------------------------------------------------------

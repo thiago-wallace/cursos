@@ -1,0 +1,69 @@
+<!-- semântica na estrutura do HTML -->
+<!--
+Doc Elements - Separação de conteúdo:
+https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements#separa%C3%A7%C3%A3o_de_conte%C3%BAdo
+
+Um dos principais objetivos do uso correto da semântica, é facilitar a acessibilidade para pessoas com deficiência, para terem acesso à leitura do site
+    por meios de ferramentas de acessibilidade no navegador.
+Uma forma de testar se a semântica do site está correta, é baixar uma extensão no navegador (chromevox ou screen reader), um leitor de voz, para verificar
+se a leitura realizada está dentro do esperado.
+
+<header> reprenta um cabeçalho da página ou a barra superior do site, normalmente possui a logo do site para ir para a home, e os menus de navegação.
+<article> representa o artigo do cabeçalho (não ficando dentro do <header>).
+Obs: É comum que um <header> tenha vários <articles>. É recomendável que dentro do <header> e <article>, tenham elementos H1-H6.
+
+<section> uma seção genérica, utilizada quando não há outro elemento que reprensente aquela ideia dentro da semántica.
+<footer> representa o rodapé do ancestral mais próximo (elemento pai), normalmente contendo informações sobre o autor.
+<aside> representa normalmente um menu com uma barra lateral
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 07</title>
+</head>
+
+<body>
+    <header>
+        <h1>
+            <a href="#">Home</a>
+        </h1>
+        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Sed quibusdam, officia in facilis quisquam
+            blanditiis exercitationem animi hic! Maiores quisquam nisi nostrum unde facilis pariatur neque est,
+            asperiores autem hic.</p>
+    </header>
+    <section>
+        <header>
+            <h2>Roupas femininas</h2>
+        </header>
+        <article>
+            <h3>Heading</h3>
+            <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis, voluptatibus. Laboriosam ad unde nihil
+                tenetur asperiores praesentium impedit laudantium consectetur adipisci rem sint quibusdam, sed porro
+                nemo
+                eum repudiandae fuga.
+            </p>
+            <footer>rodapé</footer>
+        </article>
+    </section>
+    <aside>
+        <nav>
+            <ul>
+                <li><a href="#">Link 1</a></li>
+                <li><a href="#">Link 2</a></li>
+                <li><a href="#">Link 3</a></li>
+                <li><a href="#">Link 4</a></li>
+                <li><a href="#">Link 5</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+
+
+</body>
+
+</html>
