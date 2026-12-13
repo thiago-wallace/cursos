@@ -1,3 +1,24 @@
+<!-- introduzindo CSS no HTML -->
+<!--
+Filtros no CSS:
+* {} - formatar todos os elementos
+h1 {} - formatar todos os elementos H1
+h1 p {} - formatar todos os parágrados que estejam dentro dos H1
+. {} - formatar todos os elementos de determinada class
+# {} - formatar o elemento com determinado id
+# h2 {} - formatar todos os h2 que estejam dentro de um elemento com determinado id
+
+Alguns parâmetros do CSS:
+background - cor do fundo
+color - cor da fonte (letra)
+font-size - tamanho da fonte em px
+margin - tamanho da margem em px
+padding - tamanho da margem em px, preenchendo a margem com o fundo do elemento
+text-transform - faz a transformação do texto, por exemplo, para caixa alta ou baixa
+font-family - alterar o tipo da fonte
+text-decoration - altera a formatação do texto, colocando com none, remove a formação padrão que uma tag pode deixar
+-->
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -5,18 +26,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aula 08</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        #cabecalho div {
+            background: red;
+            display: flex;
+            justify-content: space-between;
+            font-family: sans-serif;
+            text-transform: uppercase;
+            padding: 20px;
+        }
+
+        #cabecalho .h1 {
+            font-size: 20px;
+        }
+
+        #cabecalho a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+    </style>
 </head>
 
 <body>
-    <div style="background: turquoise; width: 180px; height: 180px;">
-        <div style="background: blue; width: 120px; height: 60px; float: left;"></div>
-        <div style="background: red; width: 60px; height: 60px; float: left;"></div>
-        <div style="background: purple; width: 120px; height: 60px; float: left;"></div>
-        <div style="background: yellow; width: 60px; height: 60px; float: left;"></div>
-        <div style="background: green; width: 60px; height: 60px; float: left;"></div>
-        <div style="background: orange; width: 60px; height: 60px; float: left;"></div>
-        <div style="background: gray; width: 60px; height: 120px; float: left;"></div>
-    </div>
+    <header id="cabecalho">
+        <div>
+            <h1 id="logo" class="h1">
+                <a href="#">Netflix</a>
+            </h1>
+            <h2 id="botao" class="h1">
+                <a href="#">Entrar</a>
+            </h2>
+        </div>
+    </header>
+
 </body>
 
 </html>
