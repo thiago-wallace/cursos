@@ -17,6 +17,8 @@ padding - tamanho da margem em px, preenchendo a margem com o fundo do elemento
 text-transform - faz a transformação do texto, por exemplo, para caixa alta ou baixa
 font-family - alterar o tipo da fonte
 text-decoration - altera a formatação do texto, colocando com none, remove a formação padrão que uma tag pode deixar
+display: alterar o modo de exibição dos elementos;
+justify-content: ajustar o espaçamento de um elemento para o outro;
 -->
 
 <!DOCTYPE html>
@@ -28,26 +30,64 @@ text-decoration - altera a formatação do texto, colocando com none, remove a f
     <title>Aula 08</title>
     <style>
         * {
+            /* todos os elementos da página ficarão sem margin e sem padding */
             margin: 0;
             padding: 0;
+
+        }
+
+        body {
+            /* adicionando uma imagem de papel de parede em toda a página, pela tag body */
+            background-image: url(https://assets.nflxext.com/ffe/siteui/vlv3/8bb27017-c41b-40e2-b47d-263711819ff2/web/BR-pt-20261207-TRIFECTA-perspective_4b67036d-8925-4cbf-ae3c-143dd9e91672_large.jpg);
+        }
+
+        #cabecalho {
+            /* ajustando a cor de fundo do cabeçalho. Podemos ajustar a cor de duas formas:
+            - Com #, colocamos em hexadecimal o red, green, blue e a opacidade, todos em escala 00-FF (0-255)
+            - Com rgba(), colocamos em decimal o red, green, blue e a opacidade. As três cores, usa a escala 0-255, e a opacidade,
+                usa a escala 0-1(número decimal) */
+            /* background: #00000080; */
+            background: rgba(0, 0, 0, 0.5);
         }
 
         #cabecalho div {
-            background: red;
+            /* ajusta a exibição dos elementos, fazendo com que sejam exibidos um do lado do outro (ao invés de um embaixo do outro) */
             display: flex;
+            /* ajusta o espaçamento dos elementos, dessa forma, cada elemento vai ficar em uma ponta */
             justify-content: space-between;
+            /* ajusta a fonte do texto */
             font-family: sans-serif;
+            /* deixa todo o texto em caixa alta */
             text-transform: uppercase;
+            /* ajustando o padding com 20px de espaçamento */
             padding: 20px;
+            /* ajusta a largura da div, fazendo com que sempre tenha 80% em relação à largura da página */
+            width: 80%;
+            /* ajustando as margens, verticalmente ficando sem margem, e horizontalmente ficando com a margem automática, ou seja, ao centro */
+            margin: 0 auto;
         }
 
         #cabecalho .h1 {
+            /* sobreescrevendo o tamanho da fonte padrão do H1 e H2 (classe h1) */
             font-size: 20px;
         }
 
         #cabecalho a {
+            /* sobreescrevendo a cor da fonte */
             color: #ffffff;
+            /* eliminando o padrão de formatação que já vem por padrão na tag <a> */
             text-decoration: none;
+        }
+
+        #cabecalho h1 a {
+            /* ajustando a cor da fonte somente da tag <h1> */
+            color: red;
+        }
+
+        #cabecalho h2 {
+            /* ajustando a cor de fundo e o padding somente da tag <h2>, deixando sem padding na vertical, mas com padding 10px na horizontal */
+            background: red;
+            padding: 0 10px;
         }
     </style>
 </head>
