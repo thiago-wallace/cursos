@@ -21,32 +21,51 @@ padding: 15px 12px 9px 6px;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aula 09</title>
     <style>
+        /* retirando a configuração de margin e padding de todos os elementos (incluíndo o body) */
         * {
             margin: 0;
             padding: 0;
         }
 
+        /* selecionando duas classes de uma vez (section-one e section-two) */
         .section-one,
         .section-two {
+            /* configurar para o padding e o border serem incluídos na largura e altura do elemento, com border-box */
             box-sizing: border-box;
+            /* Obs: O padrão seria content-box.
+            content-box: o padding e o border não são incluído no tamanho do elemento. Ou seja ao determinar um elemento de width 100, padding 15 e 
+                border 5, todos esse números se somarão, então o elemento terá uma largura de 140 no total. 
+            border-box: o padding e o border são incluído no tamanho do elemento. Ou seja ao determinar um elemento de width 100, padding 15 e 
+                border 5, todos esse números ficarão dentro do tamanho do elemento e não serão somados, então o elemento manterá uma largura de 100
+                no total, sendo que o elemento em si (sem contar o padding e o border) reduzirá o tamanho para 60.     
+            */
         }
 
         .section-one {
+            /* configurando uma imagem da internet como fundo do elemento */
             background-image: url(https://m.media-amazon.com/images/I/813dkEGu+IL._AC_UF894,1000_QL80_.jpg);
+            /* ajustando o tamanho da imagem ao tamanho do elemento */
             background-size: cover;
+            /* centralizando a posição da imagem no fundo do elemento */
             background-position: center center;
+            /* ajustando a cor da fonte, largura e altura do elemento */
             color: white;
             width: 500px;
             height: 150px;
+            /* ajustando a borda do elemento, configurando na mesma linha a largura da borda, o tipo (desenho) da borda e a cor da borda*/
             border: 5px solid black;
+            /* ajustando padding e margin do elemento */
             padding: 15px;
             margin: 30px;
         }
 
         .section-two {
+            /* configurando uma cor como fundo do elemento */
             background: cyan;
+            /* ajustando a largura e altura do elemento */
             width: 500px;
             height: 150px;
+            /* ajustando a borda do elemento, configurando em linhas separadas a largura da borda, cor da borda e o tipo (desenho) da borda*/
             border-width: 10px;
             border-color: orange;
             border-style: solid;
@@ -58,6 +77,8 @@ padding: 15px 12px 9px 6px;
             background: pink;
             width: 500px;
             height: 150px;
+            /* ajustando a borda do elemento, configurando individualmente cada um dos 4 lados da borda, e para cada um, configurando em linhas
+                separadas a largura, tipo e cor da borda*/
             border-bottom-width: 10px;
             border-bottom-color: red;
             border-bottom-style: solid;

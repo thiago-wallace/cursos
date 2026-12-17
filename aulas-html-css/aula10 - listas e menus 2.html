@@ -1,0 +1,74 @@
+<!-- listas e menus 2 -->
+<!-- 
+https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/ul
+https://www.w3schools.com/html/html_lists.asp
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 10</title>
+    <style>
+        /* retirando a configuração de margin e padding de todos os elementos (incluíndo o body) */
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            /* configurando cor preto com 50% de transparência */
+            background: rgba(0, 0, 0, 0.5);
+            /* alterando o display da <nav> para poder exibir os elementos <ul> de forma flexível */
+            display: flex;
+            /* com o flex aplicado, alinhar os itens de forma centralizada */
+            align-items: center;
+        }
+
+        nav ul {
+            /* alterando o display da <ul> para exibir os elementos <li> lado a lado */
+            display: flex;
+            /* retirando as marcas que vem por padrão nas listas, pois em listas não ordenadas, por padrão, vem habilitado uma bolinha como marcador */
+            list-style: none;
+            /* acrescentando margem à esquerda da <ul> */
+            margin-left: 15px;
+        }
+
+        nav a {
+            color: white;
+            /* retirando o underline que fica por padrão em links na tag <a> */
+            text-decoration: none;
+            /* selecionando as fontes do sistema operacional */
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            /* adicionando padding ao <a>, 10px na vertical e 20px na horizontal */
+            padding: 10px 20px;
+            /* alterando o display do <a> para block, para "empurrar" os demais elementos. Por padrão, o <a> vem com display inline. */
+            display: block;
+            /* deixar o texto em caixa alta */
+            text-transform: uppercase;
+        }
+
+        /* configurar o <a> especificamente quando o usuário passar o mouse em cima, utilizando a classe hover */
+        nav a:hover {
+            /* configurar preto bem transparente, com 30% de alpha */
+            background: rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- tag para indicar que está sendo criado um menu de navegação -->
+    <nav>
+        <!-- criando lista não ordenada com itens, e cada item será um link -->
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Products</a></li>
+
+        </ul>
+    </nav>
+</body>
+
+</html>
