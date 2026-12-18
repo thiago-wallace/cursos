@@ -1,0 +1,73 @@
+<!-- tabelas -->
+<!-- 
+https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/table
+https://www.w3schools.com/html/html_tables.asp
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 11</title>
+    <style>
+        table {
+            /* Configurar "collapse" para as células da tabela fiquem "grudadas" com em uma tabela tradicional;
+                Na configuração padrão "separate", as células ficam com um pequeno espaço entre elas.  */
+            border-collapse: collapse;
+        }
+
+        /* selecionando as células de cabeçalho <th> e as células de dados <td> */
+        table th,
+        table td {
+            border: 1px solid lightgray;
+            padding: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <p>Tabela</p>
+    <!-- criando uma tabela -->
+    <table>
+        <!-- criando o cabeçalho da tabela com <thead> (Table HEAD) -->
+        <thead>
+            <!-- criando a primeira linha com <tr> (Table Row) -->
+            <tr>
+                <!-- criando a coluna (célula) de cabeçalho com <th> (Table Head) -->
+                <th>Coluna 1</th>
+                <th>Coluna 2</th>
+                <th>Coluna 3</th>
+            </tr>
+        </thead>
+        <!-- criando o corpo da tabela com <tbody> (Table BODY) -->
+        <tbody>
+            <!-- criando a próxima linha com <tr> (Table Row) -->
+            <tr>
+                <!-- criando a coluna (célula) de dados (padrão) com <td> (Table Data) -->
+                <td>Corpo 1</td>
+                <td>Corpo 2</td>
+                <td>Corpo 3</td>
+            </tr>
+            <!-- criando as demais linhas -->
+            <tr>
+                <td>Corpo 1</td>
+                <td>Corpo 2</td>
+                <td>Corpo 3</td>
+            </tr>
+            <tr>
+                <td>Corpo 1</td>
+                <td>Corpo 2</td>
+                <td>Corpo 3</td>
+            </tr>
+            <tr>
+                <td>Corpo 1</td>
+                <td>Corpo 2</td>
+                <td>Corpo 3</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+
+</html>
