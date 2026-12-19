@@ -1,0 +1,137 @@
+<!-- tabelas 2 (overflow-x) -->
+<!-- 
+https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/table
+https://www.w3schools.com/html/html_tables.asp
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 11</title>
+    <style>
+        body {
+            /* ajustando a fonte de todo o <body> */
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        table {
+            /* Configurar "collapse" para as células da tabela fiquem "grudadas" com em uma tabela tradicional;
+                Na configuração padrão "separate", as células ficam com um pequeno espaço entre elas.  */
+            border-collapse: collapse;
+            /* ajustar largura da tabela */
+            width: 800px;
+        }
+
+        /* selecionando as células de cabeçalho <th> e as células de dados <td> */
+        table th,
+        table td {
+            /* adicionando borda às células da tabela */
+            border: 1px solid lightgray;
+            padding: 5px;
+            /* alinhando o texto das células da tabela à esquerda */
+            text-align: left;
+        }
+
+        table caption {
+            /* configurando o <caption> (Descrição da tabela) para aparecer embaixo da tabela */
+            caption-side: bottom;
+            /* alinhando o texto à direita */
+            text-align: right;
+            /* ajustando o tamanho do texto */
+            font-size: 14px;
+            /* configurando o texto em itálico */
+            font-style: italic;
+        }
+
+        thead th,
+        tfoot td {
+            /* configurando cor de fundo para as linhas de cabeçalho e rodapé */
+            background: lightgray;
+        }
+
+        tfoot td {
+            /* configurando linha de rodapé em itálico */
+            font-style: italic;
+        }
+
+        .tabela-responsiva {
+            /* configura esta <div> para, quando a <div> (Neste caso, a tabela) ultrapassar a largura da tela, irá aparecer uma barra de
+                rolagem apenas para esta <div>. e não para a página inteira. */
+            overflow-x: auto;
+            /* garantir para a largura máxima permitida ser até a largura da tela */
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <p>Tabela</p>
+    <div class="tabela-responsiva">
+        <!-- criando uma tabela -->
+        <table>
+            <!-- inserindo uma descrição para a tabela -->
+            <caption>Descrição da tabela</caption>
+            <!-- criando o cabeçalho da tabela com <thead> (Table HEAD) -->
+            <thead>
+                <!-- criando a primeira linha com <tr> (Table Row) -->
+                <tr>
+                    <!-- criando a coluna (célula) de cabeçalho com <th> (Table Head) -->
+                    <th>Coluna 1</th>
+                    <th>Coluna 2</th>
+                    <th>Coluna 3</th>
+                </tr>
+            </thead>
+            <!-- criando o corpo da tabela com <tbody> (Table BODY) -->
+            <tbody>
+                <!-- criando a próxima linha com <tr> (Table Row) -->
+                <tr>
+                    <!-- criando a coluna (célula) de dados (padrão) com <td> (Table Data) -->
+                    <td>Corpo 1</td>
+                    <td>Corpo 2</td>
+                    <td>Corpo 3</td>
+                </tr>
+                <!-- criando as demais linhas -->
+                <tr>
+                    <td>Corpo 1</td>
+                    <td>Corpo 2</td>
+                    <td>Corpo 3</td>
+                </tr>
+                <tr>
+                    <td>Corpo 1</td>
+                    <td>Corpo 2</td>
+                    <td>Corpo 3</td>
+                </tr>
+                <!-- criando uma célula para ocupar o espaço de duas células -->
+                <tr>
+                    <!-- configurar célula para ocupar duas colunas -->
+                    <td colspan="2">Corpo 1/2</td>
+                    <td>Corpo 3</td>
+                </tr>
+                <tr>
+                    <td>Corpo 1</td>
+                    <!-- configurar célula para ocupar duas linhas -->
+                    <td rowspan="2">Corpo 2</td>
+                    <td>Corpo 3</td>
+                </tr>
+                <tr>
+                    <td>Corpo 1</td>
+                    <td>Corpo 3</td>
+                </tr>
+            </tbody>
+            <!-- criando um rodapé para a tabela (as vezes utilizado para mostrar soma por exemplo) -->
+            <tfoot>
+                <!-- criando a linha para o rodapé -->
+                <tr>
+                    <td>Rodapé 1</td>
+                    <td>Rodapé 2</td>
+                    <td>Rodapé 3</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</body>
+
+</html>
