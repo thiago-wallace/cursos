@@ -1,0 +1,81 @@
+<!-- formulários e input 5 -->
+<!-- 
+https://www.w3schools.com/html/html_form_input_types.asp
+https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Extensions/Forms/How_to_structure_a_web_form
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 14</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="#" method="get" target="_blank" autocomplete="off">
+        <p> Data:
+            <!-- input date para selecionar uma data com um calendário -->
+            <input type="date" id="data" name="data">
+            <!-- input date para selecionar uma data com um calendário, que já tem com uma data padrão preenchido
+             Data padrão de exemplo: 5 de fevereiro de 2026 -->
+            <input type="date" id="data-padrao" name="data-padrao" value="2026-02-05">
+        </p>
+        <p> Data e hora:
+            <!-- input "datetime-local" para selecionar uma data e hora. Obs: existe também o "datetime", porém ele não é mais suportado na maioria dos navegadores -->
+            <input type="datetime-local" id="data-hora" name="data-hora">
+            <!-- input date para selecionar uma data e hora, que já tem com uma data e hora padrões preenchidos
+             Data-hora padrão de exemplo: 22 de dezembro de 2026 às 21 horas e 15 minutos -->
+            <input type="datetime-local" id="data-hora-padro" name="data-hora-padro" value="2026-12-22T21:15">
+        </p>
+        <p> Hora:
+            <!-- input time para selecionar um horário -->
+            <input type="time" id="hora" name="hora">
+            <!-- input time para selecionar um horário, que já tem com um horário padrão preenchido, com os segundos
+             Hora padrão de exemplo: 21 horas, 20 minutos e 45 segundos -->
+            <input type="time" id="hora-padro" name="hora-padro" value="21:20:45">
+        </p>
+        <p> Cor:
+            <!-- input color para selecionar uma cor -->
+            <input type="color" id="cor" name="cor">
+            <!-- input color para selecionar uma cor, que já possui uma cor padrão azul em hexadecimal -->
+            <input type="color" id="cor-padrao" name="cor-padrao" value="#0066CC">
+        </p>
+        <p> E-mail:
+            <!-- input email, semelhante ao input text, mas com validação, se o conteúdo digitado, possui @ e caracteres antes e depois do @ -->
+            <input type="email" id="email" name="email" placeholder="email@domain.com">
+        </p>
+        <p>
+            <!-- input file, para selecionar um arquivo de qualquer tipo -->
+            Qualquer arquivo: <input type="file" id="arquivo" name="arquivo"><br>
+            <!-- input file, para selecionar um arquivo, permitindo apenas arquivo com a extensão .png -->
+            Arquivo .png: <input type="file" id="arquivo-png" name="arquivo-png" accept=".png"><br>
+            <!-- input file, para selecionar um arquivo, permitindo apenas arquivo com as extensões .png e .jpg -->
+            Arquivo .png ou .jpg: <input type="file" id="arquivo-png-jpg" name="arquivo-png-jpg" accept=".png,.jpg"><br>
+            <!-- input file, para selecionar um arquivo, permitindo apenas arquivo de imagem -->
+            Arquivo de imagem: <input type="file" id="arquivo-imagem" name="arquivo-imagem" accept="image/*"><br>
+            <!-- input file, para selecionar vários arquivos, permitindo apenas arquivos de imagem -->
+            Arquivo de imagem: <input type="file" id="arquivo-multi" name="arquivo-multi" accept="image/*" multiple><br>
+        </p>
+        <p>
+            Número:
+            <!-- input number, semelhante ao input text, mas apenas para números, com possibilidades de utilizar as setas -->
+            <input type="number" id="numero" name="numero" placeholder="Digite um número"><br>
+            Nº entre 0 e 50, de 5 em 5:
+            <!-- input number com limitação de valor mínimo, máximo e o step (de quanto em quanto) -->
+            <input type="number" id="numero-limitado" name="numero-limitado" min="0" max="50" step="5">
+        </p>
+        <p>
+            <button type="submit">Enviar</button>
+            <button type="reset">Resetar</button>
+        </p>
+    </form>
+</body>
+
+</html>

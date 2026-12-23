@@ -1,0 +1,132 @@
+<!-- formulários e input 6 -->
+<!-- 
+https://www.w3schools.com/html/html_form_input_types.asp
+https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Extensions/Forms/How_to_structure_a_web_form
+
+datalist com range: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/datalist#range_type
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 15</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        label {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="#" method="get" target="_blank" autocomplete="off">
+        <p>
+            <label for="senha">Senha:</label>
+            <!-- type password, semelhante ao input text, porém ocutando o valor digitado por segurança, indicado para receber senha -->
+            <input type="password" id="senha" name="senha" placeholder="Digite sua senha">
+        </p>
+        <p>
+            <label for="valor-barra">Valor (min=0, max=50, step=5)</label>
+            <!-- type range, exibe uma barra para selecionar um valor; podemos limitar esse valor com min, max e step. -->
+            <input type="range" id="valor-barra" name="valor-barra" min="0" max="50" step="5">
+        </p>
+        <p>
+            <label for="valor-barra-datalist">Valor (min=0, max=100, step=10)</label>
+            <!-- type range, agora utilizando um datalist com valores pré-determinados para utilizar no input range. Para relacionar o input ao datalist,
+             o id do datalist deverá ir no atributo list do input -->
+            <input type="range" id="valor-barra-datalist" name="valor-barra-datalist" list="data-list">
+            <!-- datalist para ser utilizado pelo input range -->
+            <datalist id="data-list">
+                <option value="0" label="0%"></option>
+                <option value="10"></option>
+                <option value="20"></option>
+                <option value="30"></option>
+                <option value="40"></option>
+                <option value="50" label="50%"></option>
+                <option value="60"></option>
+                <option value="70"></option>
+                <option value="80"></option>
+                <option value="90"></option>
+                <option value="100" label="100%"></option>
+            </datalist>
+            <!-- em muitos navegadores, o label do datalist não é exibido corretamente -->
+            <!-- Referência: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/datalist#range_type -->
+        </p>
+        <p>
+            <label for="url">URL:</label>
+            <!-- input url, semelhante ao input email, com o objetivo de validar uma url -->
+            <input type="url" id="url" name="url" placeholder="Digite a sua URL">
+        </p>
+        <p>
+            <label for="busca">Buscar:</label>
+            <!-- input search, muito semelhante ao input text, com a diferença de que possui um X para limpar o conteúdo. Em termos de semântica, é usado para
+             sinalizar que aquele campo será utilizado para realizar buscas no site. -->
+            <input type="search" id="busca" name="busca" placeholder="Pesquisar">
+        </p>
+        <p>
+            <label for="selecionar-cor">Cor:</label>
+            <!-- adicionando select, para adicionar uma lista de opções -->
+            <select name="selecionar-cor" id="selecionar-cor">
+                <!-- adicionando opções, com os atributos value e label:
+                 value: é o valor que irá enviado quando estiver selecionado
+                 label: é o texto que será exibido para o usuário 
+                 o label pode ser inserido de duas formas: o texto dentro da tag <option>, ou o texto no atributo label -->
+                <option value="red">Vermelho</option>
+                <option value="green">Verde</option>
+                <!-- usando o atributo selected para indicar que aquela opção estará selecionada no início por padrão -->
+                <option value="blue" selected>Azul</option>
+                <option value="yellow" label="Amarelo"></option>
+                <option value="purple" label="Roxo"></option>
+                <option value="turquoise" label="Turquesa"></option>
+                <!-- usando o atributo disabled para indicar que aquela opção não estará disponível para selecionar -->
+                <option value="pink" label="Rosa" disabled></option>
+                <option value="orange" label="Laranja"></option>
+                <option value="brown">Marrom</option>
+            </select>
+        </p>
+        <p>
+            <label for="selecionar-estado">Estado:</label>
+            <!-- adicionando select, para adicionar uma lista de opções -->
+            <select name="selecionar-estado" id="selecionar-estado">
+                <!-- adicionando um grupo de opções -->
+                <optgroup label="Nordeste">
+                    <!-- adicionando as opções deste grupo -->
+                    <option value="ba" label="Bahia"></option>
+                    <option value="ce" label="Ceará"></option>
+                    <option value="pe" label="Pernambuco"></option>
+                    <option value="pi" label="Piauí"></option>
+                </optgroup>
+                <!-- adicionando outro grupo de opções -->
+                <optgroup label="Sudeste">
+                    <!-- adicionando as opções deste grupo -->
+                    <option value="mg">Minas Gerais</option>
+                    <option value="rj">Rio de Janeiro</option>
+                    <option value="sp" selected>São Paulo</option>
+                </optgroup>
+                <optgroup label="Sul">
+                    <option value="pr">Paraná</option>
+                    <option value="rs">Rio Grande do Sul</option>
+                </optgroup>
+            </select>
+        </p>
+        <p>
+            <label for="area">Área de texto</label>
+            <!-- textarea: semelhante ao input text, o textarea é uma caixa de texto de multiplas linhas, permitindo quebra de linhas.
+             O conteúdo dentro da tag será o conteúdo preenchido no início como padrão -->
+            <textarea name="area" id="area" placeholder="Digite seu texto">Exemplo</textarea>
+        </p>
+        <p>
+            <button type="submit">Enviar</button>
+            <button type="reset">Resetar</button>
+        </p>
+    </form>
+
+</body>
+
+</html>

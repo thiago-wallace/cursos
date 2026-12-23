@@ -1,0 +1,79 @@
+<!-- formulários e input 4 -->
+<!-- 
+https://www.w3schools.com/html/html_form_input_types.asp
+https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Extensions/Forms/How_to_structure_a_web_form
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 13</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        label {
+            /* quando o usuário passar o mouse em cima desta label, o cursor do mouse ficará uma "mãozinha", indicando ser clicável */
+            cursor: pointer;
+        }
+
+        .label_text {
+            /* configurando o label em bloco, assim o label quebrará a linha em relação ao input text (Isso tem efeito apenas quando o label e o input são criados
+            separadamente, como na Forma 2) */
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="#" method="get" target="_blank" autocomplete="off">
+        <p>Formulário</p>
+        <p>
+            <!-- label (Forma 1) - inserindo o input text dentro do label, assim este label já ficará atrelado ao input text -->
+            <label class="label_text">
+                Nome:
+                <!-- criando um input text com required, indicando que o preenchimento deste campo é obrigatório -->
+                <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+            </label>
+        </p>
+        <p>
+            <!-- label (Forma 2) - inserindo o label e o input text separadamente, porém no label, pelo argumento for, podemos indicar que aquele label está atrelado
+             a um input text, colocando no for do label, o id do input. -->
+            <label for="sobrenome" class="label_text">Sobrenome:</label>
+            <!-- criando um input text com required, indicando que o preenchimento deste campo é obrigatório -->
+            <input type="text" id="sobrenome" name="sobrenome" placeholder="Digite seu sobrenome" required>
+        </p>
+        <p>
+            Habilidades:<br>
+            <label for="dev">Você é desenvolvedor?</label>
+            <!-- criando um input checkbox, com um valor "sim" quando está marcado, e iniciando marcado como padrão -->
+            <input type="checkbox" id="dev" name="area" value="sim" checked><br>
+            <label for="telecom">Você é técnico de redes?</label>
+            <!-- criando um input checkbox, com um valor "sim" quando está marcado, e iniciando desmarcado como padrão -->
+            <input type="checkbox" id="telecom" name="area" value="sim">
+        </p>
+        <p>
+            Gênero:<br>
+            <label for="masculino">Masculino</label>
+            <!-- criando um input radio, com um valor "masculino" quando marcado, com o name "genero" -->
+            <input type="radio" id="masculino" name="genero" value="masculino"><br>
+            <label for="feminino">Feminino</label>
+            <!-- criando um input radio, com um valor "feminino" quando marcado, com o name "genero" -->
+            <input type="radio" id="feminino" name="genero" value="feminino">
+            <!-- tendo dois input radio com o name "genero", apenas um deles poderá ser marcado, quando marcar um, o outro será desmarcado automaticamente -->
+        </p>
+        <p>
+            <!-- criando dois botões, um de submit e um de reset - Forma 1 - button type -->
+            <!-- criando um botão de submit, para enviar o conteúdo das text para o destino configurado no action do <form> -->
+            <!-- criando um botão de reset, para limpar e voltar ao padrão o conteúdo das text -->
+            <button type="submit">Enviar</button>
+            <button type="reset">Limpar</button>
+        </p>
+    </form>
+</body>
+
+</html>
