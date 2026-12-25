@@ -1,0 +1,19 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* seletor de classe - . - selecionar os elementos da classe cabecalho */
+.azul {
+    color: blue;
+}
+
+/* seletor de classe com descedência - selecionar os elementos da classe verde que estão dentro da classe sessao */
+.sessao .verde {
+    color: green;
+}
+
+/* seletor de elemento de determinada classe - .sessao p.azul - seleciona os elementos <p> da classe azul */
+p.azul {
+    font-style: italic;
+}

@@ -1,0 +1,21 @@
+/* seletor asterisco - * - selecionar todos os elementos da página (utilizado normalmente para limpar a formatação padrão que vem nos elementos) */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* seletor de elemento(tag) - p - selecionar os elementos com a tag <p> */
+p {
+    color: red;
+}
+
+/* seletor descendente - body div section p - selecionar os elementos com a tag <p>, dentro de <section> dentro de <div> dentro de <body> */
+body div section p {
+    color: darkblue;
+}
+
+/* multiplo seletor - utilizar vários seletores de uma vez, separando por vírgula */
+body div section h1,
+body div section p {
+    font-style: italic;
+}
