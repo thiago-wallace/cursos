@@ -8,7 +8,7 @@
     color: blue;
 }
 
-/* seletor de classe com descedência - selecionar os elementos da classe verde que estão dentro da classe sessao */
+/* seletor de classe com descedência - .sessao .verde - selecionar os elementos da classe verde que estão dentro da classe sessao */
 .sessao .verde {
     color: green;
 }
@@ -16,4 +16,30 @@
 /* seletor de elemento de determinada classe - .sessao p.azul - seleciona os elementos <p> da classe azul */
 p.azul {
     font-style: italic;
+}
+
+/* seletor de classe*/
+.pai {
+    color: red;
+    /* obs: neste caso, possui uma <div .filho> dentro da <div .pai>, e por padrão, uma div herda a cor da fonte (além de outras características)
+     da sua div pai, pois as <div> por padrão possui a configuração de color "inherit". */
+}
+
+/* seletor de elemento (tag) */
+div {
+    /* alterando a configuração de todas as <div> para não herdarem a cor da fonte da <div> pai, configurando como "initial". A configuração que
+    vem por padrão é "inherit". */
+    color: initial;
+}
+
+/* seletor de filho direto - .pai>.filho - selecionar apenas a classe filho que está diretamente dentro da classe pai (sem selecionar mais camadas internas*/
+.pai>.filho {
+    color: green;
+}
+
+/* seletor de multiplas classes simultânea - .fundo-roxo.fonte-amarela - selecionar os elementos que possuam a classe fundo-roxo E a classe fonte-amarela,
+ou seja, isso será aplicado apenas nos elementos que tiver as duas classes simultaneamente */
+.fundo-roxo.fonte-amarela {
+    background: purple;
+    color: yellow;
 }
