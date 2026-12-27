@@ -1,0 +1,14 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* selecionando os elementos que contém o atributo "meu-atributo" e um dos valores é "valor1" */
+[meu-atributo~="valor1"] {
+    color: blue;
+}
+
+/* selecionando os elementos que contém o atributo "meu-atributo" e o primeiro valor contém "valor-" (valor seguido por traço) */
+[meu-atribulo|="valor"] {
+    color: red;
+}

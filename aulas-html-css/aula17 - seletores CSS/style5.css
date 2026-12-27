@@ -1,0 +1,20 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* seletor de atributo - [meu-atributo] - selecionar os elementos que possuem o atributo "meu-atributo" */
+[meu-atributo] {
+    color: blue;
+}
+
+/* seletor de atributo com valor - [meu-atributo="italico"] - selecionar os elementos que possuem o atributo "meu-atributo" com o valor "italico" */
+[meu-atributo="italico"] {
+    font-style: italic;
+}
+
+/* seletor de atributo padrão - [checked] - selecionar os elementos que possuem o atributo padrão "checked", nesse caso, os input checkbox */
+[checked] {
+    width: 20px;
+    height: 20px;
+}

@@ -1,0 +1,16 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* seletor de todos adjacentes - .um~.dois - seleciona todas as classes "dois" que vem depois da classe "um", mesmo que não seja um seguido do outro,
+sendo que ambos devem ser irmãos */
+.um~.dois {
+    color: blue;
+}
+
+/* seletor do próximo adjacentes - .dois+.tres - seleciona as classes "tres" que vem imediatamente depois da classe "dois", sendo que ambos devem ser
+irmãos */
+.dois+.tres {
+    color: red;
+}

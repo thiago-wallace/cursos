@@ -1,0 +1,14 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* seletor do próximo adjacentes - h1+p - seleciona os elementos <p> que vem imediatamente depois do <h1>, sendo que ambos devem ser irmãos */
+h1+p {
+    color: blue;
+}
+
+/* seletor do próximo adjacentes - p+h1 - seleciona os elementos <h1> que vem imediatamente depois do <p>, sendo que ambos devem ser irmãos */
+p+h1 {
+    color: red;
+}
