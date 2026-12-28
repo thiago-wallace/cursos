@@ -1,0 +1,11 @@
+/* seleciona o elemento <li>, porém selecina apenas o primeiro. Seleciona o elemento filho da classe "lista" */
+.lista li:first-child {
+    background-color: turquoise;
+    color: blue;
+}
+
+/* seleciona o elemento <li>, porém selecina apenas o último. Seleciona o elemento filho da classe "lista" */
+.lista li:last-child {
+    background-color: lightsalmon;
+    color: red;
+}

@@ -1,0 +1,88 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.cabecalho {
+    /* configura uma transição com "animação", sempre que o elemento mudar o visual
+    a transição está configurada como tudo, com 500 milisegundos de duração, e para entrada e saída
+    Exemplo: conforme a seguir, haverá uma mudança de visual quando o usuário passar o mouse, essa mudança ocorrerá com a "animação" configurada */
+    transition: all 500ms ease-in-out;
+}
+
+/* seleciona a classe "cabecalho" quando o usuário está passando o mouse em cima (hover) */
+.cabecalho:hover {
+    background: yellow;
+}
+
+/* seleciona o elemento <a> quando o link não foi visitado (link) */
+a:link {
+    color: green;
+}
+
+/* seleciona o elemento <a> quando o link já foi visitado (visited) */
+a:visited {
+    color: red;
+}
+
+/* seleciona o elemento <a> quando o usuário passar o mouse em cima (hover), e o link não foi visitado (link) */
+a:hover:link {
+    background-color: lightgreen;
+}
+
+/* seleciona o elemento <a> quando o usuário passar o mouse em cima (hover), e o link já foi visitado (visited) */
+a:hover:visited {
+    background-color: lightsalmon;
+}
+
+/* seleciona o elemento <a> quando o usuário clicar e mantiver clicado o mouse (active), e o link não foi visitado (link) */
+a:active:link {
+    background-color: green;
+    color: white;
+    /* retirar o sublinhado (underline) que vem por padrão na tag <a> de link */
+    text-decoration: none;
+}
+
+/* seleciona o elemento <a> quando o usuário clicar e mantiver clicado o mouse (active), e o link já foi visitado (visited) */
+a:active:visited {
+    background-color: red;
+    color: white;
+    /* retirar o sublinhado (underline) que vem por padrão na tag <a> de link */
+    text-decoration: none;
+}
+
+/* seleciona a classe "text1" quando está com focus */
+.text1:focus {
+    /* adiciona uma sombra ao input, de cor turquesa */
+    box-shadow: 0 0 20px turquoise;
+    /* retira a linha azul que já vem por padrão quando o input está com focus */
+    outline: none;
+    /* adiciona uma borda de 2px azul escuro */
+    border: 2px solid darkblue;
+    /* adiciona um fundo azul claro */
+    background-color: lightblue;
+}
+
+/* seleciona a classe "text1" quando está desabilitada */
+.text2:disabled {
+    background-color: lightsalmon;
+    /* altera o cursor do mouse quando o usuário passar o mouse em cima */
+    cursor: not-allowed;
+}
+
+/* seleciona a classe "text1" quando está habilitada */
+.text2:enabled {
+    background-color: lightgreen;
+}
+
+/* seleciona a classe "checkbox1" quando está checado */
+.checkbox1:checked {
+    width: 40px;
+    height: 40px;
+}
+
+/* seleciona a classe "text3" quando a classe "checkbox2" está checado - apenas para a classe "text3" que estiver imediatamente depois da classe "checkbox2" */
+.checkbox2:checked+.text3 {
+    background-color: blue;
+    color: white;
+}

@@ -3,12 +3,27 @@
     padding: 0;
 }
 
-/* selecionando os elementos que contém o atributo "meu-atributo" e um dos valores é "valor1" */
-[meu-atributo~="valor1"] {
+/* selecionando os elementos que contém o atributo "meu-atributo-a" e um dos valores é "valor1" */
+[meu-atributo-a~="valor1"] {
     color: blue;
 }
 
-/* selecionando os elementos que contém o atributo "meu-atributo" e o primeiro valor contém "valor-" (valor seguido por traço) */
-[meu-atribulo|="valor"] {
+/* selecionando os elementos que contém o atributo "meu-atributo-b" e o primeiro valor é "valor-" (valor seguido por traço) */
+[meu-atributo-b|="valor"] {
     color: red;
+}
+
+/* selecionando os elementos que contém o atributo "meu-atributo-c" e o primeiro valor começa com "val" */
+[meu-atributo-c^="val"] {
+    color: green;
+}
+
+/* selecionando os elementos que contém o atributo "meu-atributo-d" e o último valor termina com "3" */
+[meu-atributo-d$="3"] {
+    color: orange;
+}
+
+/* selecionando os elementos que contém o atributo "meu-atributo-e" e um dos valores contém "alo" */
+[meu-atributo-e*="alo"] {
+    background-color: yellow;
 }
