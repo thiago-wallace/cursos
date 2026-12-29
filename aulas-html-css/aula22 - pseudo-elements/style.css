@@ -1,0 +1,9 @@
+/* dentro do elemento <ul>, seleciona o elemento <li> e adiciona depois um pseudo-elemento */
+ul li::after {
+    content: " ) ";
+}
+
+/* dentro do elemento <ul>, seleciona o elemento <li> e adiciona antes um pseudo-elemento */
+ul li::before {
+    content: " ( ";
+}

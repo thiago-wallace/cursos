@@ -1,0 +1,22 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* seleciona os elementos <p>, menos os elementos da classe "meio"
+ou seja, seleciona todos os elementos <p> que não tenham a classe "meio" */
+p:not(.meio) {
+    color: blue;
+}
+
+/* seleciona a classe "texto-checkbox", quando o input está checado */
+input:checked+.texto-checkbox {
+    background-color: darkgreen;
+    color: white;
+}
+
+/* seleciona a classe "texto-checkbox", quando o input NÃO está checado */
+input:not(:checked)+.texto-checkbox {
+    background-color: darkred;
+    color: white;
+}
