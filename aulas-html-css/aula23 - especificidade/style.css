@@ -1,0 +1,28 @@
+/* especificidade */
+/* 
+https://developer.mozilla.org/docs/Web/CSS/Specificity
+https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Cascade/Specificity
+https://www.w3.org/TR/selectors-3/#specificity
+https://www.w3schools.com/css/css_specificity.asp
+https://www.w3schools.com/css/css_specificity_hierarchy.asp
+https://specificity.keegan.st/
+
+id > classes, atributos e pseudo-classes > elementos e pseudo-elementos
+x > x > x       x,x,x
+
+*/
+
+/* esp: 1,0,0 - seletor de id */
+#lorem1 {
+    background-color: turquoise;
+}
+
+/* esp: 0,1,0 - seletor de classe */
+.lorem {
+    background-color: salmon;
+}
+
+/* esp: 1,1,0 - seletor de id e classe  */
+#lorem1.lorem {
+    background-color: lightblue;
+}

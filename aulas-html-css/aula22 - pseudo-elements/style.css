@@ -1,9 +1,31 @@
 /* dentro do elemento <ul>, seleciona o elemento <li> e adiciona depois um pseudo-elemento */
 ul li::after {
+    /* Adiciona um " ) " no pseudo-elemento */
     content: " ) ";
 }
 
 /* dentro do elemento <ul>, seleciona o elemento <li> e adiciona antes um pseudo-elemento */
 ul li::before {
+    /* Adiciona um " ( " no pseudo-elemento */
     content: " ( ";
+}
+
+/* dentro do elemento <p>, seleciona a primeira letra */
+p::first-letter {
+    font-size: 40px;
+}
+
+/* dentro do elemento <p>, seleciona a primeira linha */
+p::first-line {
+    font-weight: bold;
+}
+
+/* Dentro do elemento <p>, seleciona o trecho em que o usuário está selecionando */
+p::selection {
+    background-color: yellowgreen;
+}
+
+/* Dentro do elemento <input>, seleciona o placeholder */
+input::placeholder {
+    color: orange;
 }
