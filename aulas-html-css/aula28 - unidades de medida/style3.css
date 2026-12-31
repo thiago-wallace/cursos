@@ -1,0 +1,44 @@
+html {
+    font-size: 62.5%;
+    /* ao clicar em um link interno, a rolagem até o elemento será de forma suave */
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #181818;
+    color: #e0e0e0;
+    font-size: 1.6rem;
+}
+
+.menu {
+    padding: 5px 0;
+}
+
+.menu a {
+    /* eliminando o sublinhado que vem por padrão na tag <a> */
+    text-decoration: none;
+    /* configurando a cor da fonte de acordo com a herança do elemento pai */
+    color: inherit;
+}
+
+p {
+    /* configurando 100% da altura do viewport */
+    height: 100vh;
+}
+
+.pai1 {
+    background-color: darkblue;
+}
+
+.pai2 {
+    background-color: darkred;
+}
+
+.pai3 {
+    background-color: darkgreen;
+}

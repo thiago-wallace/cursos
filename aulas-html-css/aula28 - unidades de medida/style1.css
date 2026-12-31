@@ -1,0 +1,26 @@
+body {
+    background-color: #181818;
+    color: #e8e8e8;
+}
+
+.pai {
+    font-size: 20px;
+}
+
+.filho1 {
+    /* unidade "em" utiliza como base o tamanho do elemento pai, multiplicando o valor do elemento pai
+    exemplo: se configurarmos o tamanho em 0.75em e o tamanho do elemento pai for 20px, então o elemento configurado terá 15px -> 0.75 * 20 = 15 */
+    font-size: 0.75em;
+}
+
+/* configurando explicitamente o tamanho da fonte do html (elemento root) */
+html {
+    /* configurando 62.5% do tamanho da fonte que o navegador disponibiliza por padrão (16px), ou seja, 62.5% de 16px = 10px */
+    font-size: 62.5%;
+}
+
+.filho2 {
+    /* unidade "rem" utiliza como base o tamanho do elemento root (tamanho do html), multiplicando o valor do elemento root
+    exemplo: se configurarmos o tamanho em 1.6em e o tamanho do elemento root for 10px, então o elemento configurado terá 16px -> 1.6 * 10 = 16 */
+    font-size: 1.6rem;
+}

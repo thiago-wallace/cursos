@@ -1,0 +1,40 @@
+html {
+    font-size: 62.5%;
+}
+
+body {
+    background-color: #181818;
+    color: #e8e8e8;
+    font-size: 1.6rem;
+}
+
+.pai1 {
+    width: 40rem;
+    height: 40rem;
+    background-color: darkblue;
+}
+
+.filho1a {
+    background-color: blue;
+    /* unidade % - calcula do tamanho de acordo com a porcentagem em relação ao elemento pai */
+    /* configurando 50% da largura do elemento pai */
+    width: 50%;
+    /* configurando 50% da altura do elemento pai */
+    height: 50%;
+}
+
+.pai2 {
+    background-color: darkred;
+    /* unidade vmin (view-min) utiliza como base o valor mais baixo em relação a uma das dimensões do viewport (largura ou altura), sendo que 1vmin equivale
+    a 1% do tamanho mais baixo do viewport.
+    exemplo: se configurarmos 20vmin, e o tamanho do viewport for 1000x600, então será utilizado como base o valor 600, e com 20vmin, será aplicado 20% de 600 = 120 */
+    width: 20vmin;
+    height: 20vmin;
+}
+
+p {
+    /* unidade vmax (view-max) utiliza como base o valor mais alto em relação a uma das dimensões do viewport (largura ou altura), sendo que 1vmax equivale
+    a 1% do tamanho mais alto do viewport.
+    exemplo: se configurarmos 2vmax, e o tamanho do viewport for 1000x600, então será utilizado como base o valor 1000, e com 2vmax, será aplicado 2% de 1000 = 20 */
+    font-size: 2vmax;
+}
