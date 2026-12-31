@@ -5,15 +5,19 @@ https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Cascade/Specificity
 https://www.w3.org/TR/selectors-3/#specificity
 https://www.w3schools.com/css/css_specificity.asp
 https://www.w3schools.com/css/css_specificity_hierarchy.asp
-https://specificity.keegan.st/
 
 id > classes, atributos e pseudo-classes > elementos e pseudo-elementos
 x > x > x       x,x,x
 
 */
 
+/* esp: 0,0,1 - seletor de elemento */
+body {
+    background-color: #202020;
+}
+
 /* esp: 1,0,0 - seletor de id */
-#lorem1 {
+#lorem {
     background-color: turquoise;
 }
 
@@ -22,7 +26,54 @@ x > x > x       x,x,x
     background-color: salmon;
 }
 
-/* esp: 1,1,0 - seletor de id e classe  */
-#lorem1.lorem {
+/* esp: 1,1,0 - seletor de id e classe */
+#lorem.lorem {
     background-color: lightblue;
 }
+
+/* esp: 1,0,1 - seletor de elemento e id */
+p#lorem {
+    background-color: brown;
+}
+
+/* esp: 1,1,1 - seletor de elemento, id e classe */
+p#lorem.lorem {
+    background-color: violet;
+}
+
+/* esp: 2,0,0 - 2 seletores de id */
+#corpo #lorem {
+    background-color: purple;
+    color: white;
+}
+
+/* esp: 0,1,0 - seletor de classe */
+.lorem-importante {
+    /* ao inserir "!important" no final da linha, forçará aquela linha a sobreescrever toda e qualquer especificidade */
+    background-color: darkred !important;
+}
+
+/* 
+https://www.w3schools.com/css/css_specificity_hierarchy.asp
+
+Specificity Hierarchy
+Each type of CSS selector has a position in the specificity hierarchy, and the selector types carry different "weights".
+
+Selector	                                    Example	                        Description	                                        Weight
+--------                                        -------                         -----------                                         ------
+Inline styles	                                <h1 style="color: pink;">	    Highest priority, will override all other selectors	 
+Id selectors	                                #navbar	                        Second highest priority	                            1-0-0
+Classes, attribute selectors and pseudo-classes	.test, [type="text"], :hover	Third highest priority	                            0-1-0
+Elements and pseudo-elements	                h1, ::before, ::after	        Low priority	                                    0-0-1
+Universal selector and :where()	                *, where()	                    No priority	                                        0-0-0
+
+
+Understand the Weight Notation
+The weight notation uses three numbers (X-Y-Z):
+
+X - Number of ID selectors
+Y - Number of class selectors, attribute selectors, and pseudo-classes
+Z - Number of element selectors and pseudo-elements
+
+The selector with the higher leftmost number wins. If equal, compare the next number, and so on.
+*/

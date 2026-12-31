@@ -1,0 +1,37 @@
+* {
+    background-color: #181818;
+    color: #e8e8e8;
+    margin: 0;
+    padding: 0;
+    /* configurar "border-box": para o padding e o border serem incluídos no cálculo da altura e largura do elemento
+    o padrão é "content-box": para o padding e o border serem contados separadamente em relação à altura e largura do elemento */
+    box-sizing: border-box;
+}
+
+.grid {
+    padding: 15px;
+}
+
+/* adicionar conteúdo vazio no pseudo-elemento após a classe grid, para limpar o float do elmento para os próximos se comportarem normalmente */
+.grid::after {
+    /* colocar um conteúdo, mesmo que vazio */
+    content: '';
+    /* configurar o display desse conteúdo como block */
+    display: block;
+    /* limpar tanto a esquerda quanto a direita, deixando sem float a partir desse ponto */
+    clear: both;
+}
+
+.grid .caixa {
+    width: 33.3%;
+    height: 300px;
+    /* configurar o elemento como flutuante à esquerda, liberando o espaço a direita, para mais elementos se encaixarem na direita */
+    float: left;
+    padding: 15px;
+}
+
+.grid .conteudo {
+    width: 100%;
+    height: 100%;
+    background-color: blue;
+}

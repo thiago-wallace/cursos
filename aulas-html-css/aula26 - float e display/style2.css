@@ -1,0 +1,27 @@
+* {
+    margin: 0;
+    padding: 0;
+    background-color: #181818;
+    color: #e8e8e8;
+}
+
+.grid {
+    margin: 15px;
+}
+
+.caixa {
+    width: 33.3%;
+    float: left;
+}
+
+.conteudo {
+    background-color: blue;
+    height: 300px;
+    margin: 15px;
+}
+
+.grid::after {
+    content: "";
+    display: block;
+    clear: both;
+}
