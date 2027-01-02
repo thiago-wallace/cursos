@@ -1,0 +1,44 @@
+body {
+    background-color: #181818;
+    color: #e8e8e8;
+}
+
+.texto1 {
+    font-size: 20px;
+    /* deixar o texto em itálico */
+    font-style: italic;
+    /* deixar o texto em negrito, pode usar a palavra "bold" ou um número de 100 a 900 */
+    font-weight: bold;
+    /* direção do texto: ltr (left to right) ou rtl (right to left) */
+    direction: ltr;
+    /* espaçamento entre as letras */
+    letter-spacing: 5px;
+    /* espaçamento entre as palavras */
+    word-spacing: 10px;
+    /* altura da linha */
+    line-height: 40px;
+}
+
+.texto2 {
+    /* alinhamento do texto: left, right, center ou justify */
+    text-align: justify;
+    /* deixar uma linha no texto: none (sem linha), underline (linha em baixo do texto), overline (linha em baixo do texto), line-through (linha no meio do texto).
+    Obs: essa configuração permite mais de uma opção simultaneamente */
+    text-decoration: underline;
+    /* espaçamento no início do parágrafo */
+    text-indent: 40px;
+    /* transformar o texto para ficar maiúsculo ou minúsculo: 
+    uppercase ou lowercase (deixar todo o texto em caixa alta ou em caixa baixa), capitalize (deixar a primeira letra de cada palavra em maiúsculo) */
+    text-transform: capitalize;
+}
+
+.texto3 {
+    font-size: 40px;
+    /* sombreamento no texto, necessário quatro parâmetros:
+    - distanciamento/projeção da sombra na horizontal, valor pode ser positivo ou negativo
+    - distanciamento/projeção da sombra na vertical, valor pode ser positivo ou negativo
+    - esfumaçar/embassar a sobra, valor pode ser zero (sem esfumaçar/embassar) ou um valor positivo
+    - cor da somba
+    */
+    text-shadow: 10px 10px 5px blue;
+}
